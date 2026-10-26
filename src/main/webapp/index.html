@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EsSalud en Línea - Red Prestacional Lambayeque | Chiclayo</title>
+    <!-- Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <!-- Font Awesome 5 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Custom EsSalud CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .role-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 2.2rem 1.8rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            box-shadow: 0 10px 25px -5px rgba(0, 51, 102, 0.06);
+        }
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            background: var(--card-accent, #005BAA);
+            transition: height 0.25s ease;
+        }
+        .role-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 30px -10px rgba(0, 91, 170, 0.18);
+            border-color: #cbd5e1;
+        }
+        .role-card:hover::before { height: 7px; }
+        .role-icon-box {
+            width: 70px; height: 70px;
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.25s ease;
+        }
+        .role-card:hover .role-icon-box { transform: scale(1.08); }
+        .badge-role {
+            font-size: 0.78rem;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+        .stat-badge-counter {
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1;
+            color: #003366;
+        }
+        .network-tag {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            color: #334155;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+        .hero-floating-box {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 60, 0.25);
+            border-top: 6px solid #005BAA;
+        }
+        /* Copyright clickable (acceso oculto) */
+        .copyright-hidden {
+            cursor: default;
+            user-select: none;
+        }
+        .copyright-hidden:hover { opacity: 0.85; }
+    </style>
+</head>
+<body>
+
+    <!-- Barra Oficial Gob.pe / Estado Peruano -->
+    <div class="top-gov-bar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <i class="fas fa-landmark mr-1 text-warning"></i> Plataforma Digital Oficial &bull; <strong>Seguro Social de Salud - EsSalud Perú</strong>
+            </div>
+            <div class="d-none d-md-flex align-items-center">
+                <span class="mr-3"><i class="fas fa-map-marker-alt text-info mr-1"></i> Red Prestacional Lambayeque &bull; Chiclayo</span>
+                <span><i class="fas fa-phone-alt text-success mr-1"></i> Fono EsSalud: <strong>(074) 481070</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegación Superior Institucional EsSalud -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <span class="brand-logo-badge">EsSalud</span>
+                <span style="font-size: 1.2rem; font-weight: 800; color: #003366;">
+                    Red Lambayeque <span class="badge badge-primary font-weight-normal ml-1" style="font-size: 0.75rem; background-color: #008CD2;">Chiclayo</span>
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarEsSalud" aria-controls="navbarEsSalud" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"><i class="fas fa-bars text-primary"></i></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarEsSalud">
+                <ul class="navbar-nav ml-auto align-items-center">
+                    <li class="nav-item active">
+                        <a class="nav-link font-weight-bold text-primary" href="index.html">
+                            <i class="fas fa-home mr-1"></i> Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#servicios">
+                            <i class="fas fa-th-large mr-1"></i> Servicios
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sedes">
+                            <i class="fas fa-hospital-alt mr-1"></i> Sedes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#estadisticas">
+                            <i class="fas fa-chart-line mr-1"></i> Red Lambayeque
+                        </a>
+                    </li>
+                    <li class="nav-item ml-lg-3">
+                        <a class="btn btn-essalud-primary px-3 shadow-sm font-weight-bold" href="views/web/agendar.html">
+                            <i class="fas fa-calendar-plus mr-1"></i> Solicitar Cita
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section Institucional EsSalud -->
+    <header class="hero-essalud">
+        <div class="container position-relative" style="z-index: 2;">
+            <div class="row align-items-center">
+                <div class="col-lg-7 mb-4 mb-lg-0">
+                    <span class="badge badge-light text-primary px-3 py-2 rounded-pill font-weight-bold mb-3 shadow-sm" style="font-size: 0.88rem;">
+                        <i class="fas fa-shield-alt text-success mr-1"></i> Modernización Hospitalaria 2026 &bull; Red Lambayeque
+                    </span>
+                    <h1 class="hero-title">Atención médica oportuna sin filas de madrugada.</h1>
+                    <p class="hero-subtitle">
+                        Accede al sistema oficial de citas médicas para el <strong>Hospital Nacional Almanzor Aguinaga Asenjo</strong>, el <strong>Policlínico Naylamp</strong> y el <strong>Hospital II Clínica Chiclayo</strong>. Reserva tu consulta externa, revisa tus atenciones y obtén tu pase digital con código QR de inmediato.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="views/web/agendar.html" class="btn btn-light btn-lg font-weight-bold text-primary mr-3 mb-2 shadow">
+                            <i class="fas fa-calendar-plus mr-2 text-primary"></i> Solicitar Cita Médica
+                        </a>
+                        <a href="views/web/agendar.html#mis-citas" class="btn btn-essalud-outline btn-lg mb-2">
+                            <i class="fas fa-file-invoice mr-2"></i> Mis Citas Programadas
+                        </a>
+                    </div>
+                    <div class="mt-4 pt-2 border-top border-white-50 text-white-50 small d-flex flex-wrap align-items-center">
+                        <span class="mr-4"><i class="fas fa-check-circle text-warning mr-1"></i> Cupos 100% en tiempo real</span>
+                        <span class="mr-4"><i class="fas fa-check-circle text-warning mr-1"></i> Validación de DNI instantánea</span>
+                        <span><i class="fas fa-check-circle text-warning mr-1"></i> Pase Digital con QR Oficial</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="p-4 hero-floating-box text-dark text-left">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="font-weight-bold text-primary mb-0">
+                                <i class="fas fa-calendar-check mr-2"></i> Consulta Rápida de Turnos
+                            </h5>
+                            <span class="badge badge-success px-2 py-1">En Línea</span>
+                        </div>
+                        <p class="small text-muted mb-3">Ingrese su DNI y busque cupos disponibles de inmediato:</p>
+
+                        <form id="form-consulta-rapida" onsubmit="event.preventDefault(); redirigirCitaConDni();">
+                            <div class="form-group mb-3">
+                                <label class="small font-weight-bold text-muted mb-1">Documento Nacional de Identidad (DNI):</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text bg-light"><i class="fas fa-id-card text-muted"></i></span>
+                                    </div>
+                                    <input type="text" id="dni-rapido-input" class="form-control" placeholder="Ingrese 8 dígitos (ej: 74859612)" maxlength="8" pattern="[0-9]{8}" value="74859612" required>
+                                </div>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="small font-weight-bold text-muted mb-1">Sede de Preferencia:</label>
+                                <select class="form-control" id="sede-rapida-select">
+                                    <option value="1">H.N. Almanzor Aguinaga Asenjo (Nivel IV)</option>
+                                    <option value="2">Policlínico Naylamp (Atención Primaria)</option>
+                                    <option value="3">Hospital II Clínica Chiclayo</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-essalud-primary btn-block font-weight-bold py-2 shadow-sm">
+                                <i class="fas fa-search mr-1"></i> Buscar Turnos Disponibles
+                            </button>
+                        </form>
+
+                        <div class="mt-3 pt-3 border-top small text-muted">
+                            <strong class="d-block mb-1 text-dark"><i class="fas fa-bolt text-warning mr-1"></i> Asegurados registrados de prueba:</strong>
+                            <a href="#" class="badge badge-light border text-primary mr-1" onclick="llenarDniHero('74859612'); return false;">74859612 (Carlos M.)</a>
+                            <a href="#" class="badge badge-light border text-info mr-1" onclick="llenarDniHero('70000001'); return false;">70000001 (Pedro L.)</a>
+                            <a href="#" class="badge badge-light border text-secondary" onclick="llenarDniHero('70000002'); return false;">70000002 (María F.)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección de Servicios para el Ciudadano -->
+    <main class="container my-5" id="servicios">
+        <div class="text-center mb-5">
+            <span class="badge badge-primary px-3 py-1 font-weight-bold text-uppercase" style="background-color: #005BAA; letter-spacing: 1px;">
+                Servicios en Línea
+            </span>
+            <h2 class="font-weight-bold mt-2" style="color: #003366; font-size: 2.2rem;">
+                Todo lo que necesita, desde su dispositivo
+            </h2>
+            <p class="text-muted mx-auto" style="max-width: 680px;">
+                El sistema oficial de citas EsSalud le permite gestionar su atención médica en cualquier momento y desde cualquier lugar.
+            </p>
+        </div>
+
+        <div class="row">
+            <!-- 1. PORTAL PACIENTE -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="role-card" style="--card-accent: #005BAA;">
+                    <div>
+                        <div class="role-icon-box bg-light text-primary" style="background-color: #e6f0fa !important;">
+                            <i class="fas fa-calendar-plus text-primary"></i>
+                        </div>
+                        <span class="badge-role bg-primary text-white" style="background-color: #005BAA !important;">
+                            Servicio 1 &bull; Ciudadano
+                        </span>
+                        <h4 class="font-weight-bold mb-2" style="color: #003366;">Agendar Cita Médica</h4>
+                        <p class="text-muted small mb-3">
+                            Reserve su consulta externa en 3 sencillos pasos: valide su DNI, seleccione sede, especialidad y fecha; luego elija su bloque horario y reciba su <strong>Ticket Digital con QR</strong>.
+                        </p>
+                        <ul class="list-unstyled small text-muted mb-4">
+                            <li class="mb-2"><i class="fas fa-check text-success mr-2"></i> Validación de acreditación por DNI.</li>
+                            <li class="mb-2"><i class="fas fa-check text-success mr-2"></i> 3 sedes hospitalarias de Chiclayo.</li>
+                            <li class="mb-2"><i class="fas fa-check text-success mr-2"></i> Ticket descargable con QR e instrucciones.</li>
+                            <li class="mb-0"><i class="fas fa-check text-success mr-2"></i> Cupos dinámicos en tiempo real.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <a href="views/web/agendar.html" class="btn btn-essalud-primary btn-block font-weight-bold">
+                            <i class="fas fa-calendar-alt mr-1"></i> Solicitar Cita Médica
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. CONSULTAR MIS CITAS -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="role-card" style="--card-accent: #008CD2;">
+                    <div>
+                        <div class="role-icon-box bg-light text-info" style="background-color: #e0f2fe !important;">
+                            <i class="fas fa-search text-info"></i>
+                        </div>
+                        <span class="badge-role bg-info text-white" style="background-color: #008CD2 !important;">
+                            Servicio 2 &bull; Ciudadano
+                        </span>
+                        <h4 class="font-weight-bold mb-2" style="color: #003366;">Consultar / Cancelar Cita</h4>
+                        <p class="text-muted small mb-3">
+                            Consulte todas sus citas programadas ingresando su DNI. Imprima su ticket QR o cancele su cita y libere el cupo para otro asegurado.
+                        </p>
+                        <ul class="list-unstyled small text-muted mb-4">
+                            <li class="mb-2"><i class="fas fa-check text-success mr-2"></i> Búsqueda instantánea por DNI.</li>
+                            <li class="mb-2"><i class="fas fa-check text-success mr-2"></i> Historial completo de citas.</li>
+                            <li class="mb-2"><i class="fas fa-check text-success mr-2"></i> Imprimir ticket QR de su cita.</li>
+                            <li class="mb-0"><i class="fas fa-check text-success mr-2"></i> Cancelación atómica que libera agenda.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <a href="views/web/agendar.html#mis-citas" class="btn btn-outline-primary btn-block font-weight-bold" style="border-color: #008CD2; color: #008CD2;">
+                            <i class="fas fa-file-medical-alt mr-1"></i> Ver Mis Citas
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. INFORMACIÓN -->
+            <div class="col-lg-4 col-md-12 mb-4">
+                <div class="role-card" style="--card-accent: #10b981;">
+                    <div>
+                        <div class="role-icon-box bg-light text-success" style="background-color: #d1fae5 !important;">
+                            <i class="fas fa-hospital-alt text-success"></i>
+                        </div>
+                        <span class="badge-role bg-success text-white">
+                            Servicio 3 &bull; Información
+                        </span>
+                        <h4 class="font-weight-bold mb-2" style="color: #003366;">Directorio de Sedes</h4>
+                        <p class="text-muted small mb-3">
+                            Conozca las sedes de la Red Prestacional Lambayeque: horarios, especialidades, teléfonos y cómo llegar a cada establecimiento de EsSalud en Chiclayo.
+                        </p>
+                        <ul class="list-unstyled small text-muted mb-4">
+                            <li class="mb-2"><i class="fas fa-check text-success mr-2"></i> H.N. Almanzor Aguinaga Asenjo.</li>
+                            <li class="mb-2"><i class="fas fa-check text-success mr-2"></i> Policlínico Naylamp Chiclayo.</li>
+                            <li class="mb-2"><i class="fas fa-check text-success mr-2"></i> Hospital II Clínica Chiclayo.</li>
+                            <li class="mb-0"><i class="fas fa-check text-success mr-2"></i> Horarios y contactos actualizados.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <a href="#sedes" class="btn btn-outline-success btn-block font-weight-bold">
+                            <i class="fas fa-map-marker-alt mr-1"></i> Ver Directorio de Sedes
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Panel de Información, Sedes y Estadísticas -->
+    <section class="py-5" id="sedes" style="background-color: #ffffff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+        <div class="container">
+            <div class="row align-items-center mb-5" id="estadisticas">
+                <div class="col-lg-6">
+                    <span class="badge badge-info px-3 py-1 font-weight-bold text-uppercase mb-2">Red Asistencial Chiclayo</span>
+                    <h3 class="font-weight-bold" style="color: #003366;">Establecimientos Hospitalarios Conectados</h3>
+                    <p class="text-muted">
+                        El sistema opera de forma integrada sobre la base de datos distribuida en PostgreSQL / Supabase, asegurando consistencia de agendas, citas y registros clínicos en toda la Red Lambayeque.
+                    </p>
+                    <div class="mt-3">
+                        <span class="network-tag"><i class="fas fa-hospital text-primary mr-2"></i> Hospital Nivel IV Almanzor Aguinaga</span>
+                        <span class="network-tag"><i class="fas fa-clinic-medical text-info mr-2"></i> Policlínico Naylamp Chiclayo</span>
+                        <span class="network-tag"><i class="fas fa-hospital text-success mr-2"></i> Hospital II Clínica Chiclayo</span>
+                        <span class="network-tag"><i class="fas fa-heartbeat text-danger mr-2"></i> Cardiología &bull; Consultorio 104</span>
+                        <span class="network-tag"><i class="fas fa-baby text-warning mr-2"></i> Pediatría &bull; Consultorio 202</span>
+                        <span class="network-tag"><i class="fas fa-notes-medical text-success mr-2"></i> Medicina General &bull; Turnos 4h</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mt-4 mt-lg-0">
+                    <div class="row text-center">
+                        <div class="col-6 mb-4">
+                            <div class="p-3 bg-light rounded-lg border">
+                                <div class="stat-badge-counter text-primary">5+</div>
+                                <span class="small font-weight-bold text-muted">Especialidades Activas</span>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-4">
+                            <div class="p-3 bg-light rounded-lg border">
+                                <div class="stat-badge-counter text-info">3</div>
+                                <span class="small font-weight-bold text-muted">Sedes Hospitalarias Chiclayo</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded-lg border">
+                                <div class="stat-badge-counter text-success">24/7</div>
+                                <span class="small font-weight-bold text-muted">Portal Disponible</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded-lg border">
+                                <div class="stat-badge-counter text-warning">100%</div>
+                                <span class="small font-weight-bold text-muted">Digital y Sin Filas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Directorio Detallado de Sedes -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="center-card">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="font-weight-bold text-primary mb-0">Hospital Nacional Almanzor Aguinaga Asenjo</h5>
+                            <span class="badge badge-primary px-2 py-1">Nivel IV de Referencia</span>
+                        </div>
+                        <p class="text-muted small mb-2"><i class="fas fa-map-marker-alt text-danger mr-1"></i> Plaza Bolognesi s/n, Chiclayo - Lambayeque</p>
+                        <p class="small text-dark mb-3">Centro hospitalario de alta complejidad médica, cirugías mayores, cardiología especializada y cuidados intensivos.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="small text-muted font-weight-600"><i class="fas fa-phone-alt text-success mr-1"></i> (074) 481070</span>
+                            <a href="views/web/agendar.html" class="btn btn-sm btn-outline-primary font-weight-bold">Ver Cupos</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <div class="center-card">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="font-weight-bold text-primary mb-0">Policlínico Naylamp Chiclayo</h5>
+                            <span class="badge badge-info px-2 py-1">Atención Primaria</span>
+                        </div>
+                        <p class="text-muted small mb-2"><i class="fas fa-map-marker-alt text-danger mr-1"></i> Av. Bolognesi 410, Chiclayo - Lambayeque</p>
+                        <p class="small text-dark mb-3">Establecimiento de primer nivel enfocado en medicina general, pediatría ambulatoria, vacunación y despistajes preventivos.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="small text-muted font-weight-600"><i class="fas fa-phone-alt text-success mr-1"></i> (074) 481070</span>
+                            <a href="views/web/agendar.html" class="btn btn-sm btn-outline-primary font-weight-bold">Ver Cupos</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <div class="center-card">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="font-weight-bold text-primary mb-0">Hospital II Clínica Chiclayo</h5>
+                            <span class="badge badge-success px-2 py-1">Hospital II EsSalud</span>
+                        </div>
+                        <p class="text-muted small mb-2"><i class="fas fa-map-marker-alt text-danger mr-1"></i> Av. Luis Gonzales 635, Chiclayo - Lambayeque</p>
+                        <p class="small text-dark mb-3">Hospital de segundo nivel con consultorios externos de especialidades, hospitalización y servicios de diagnóstico.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="small text-muted font-weight-600"><i class="fas fa-phone-alt text-success mr-1"></i> (074) 232111</span>
+                            <a href="views/web/agendar.html" class="btn btn-sm btn-outline-primary font-weight-bold">Ver Cupos</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bloque de Arquitectura del Proyecto UTP (informativo, sin botón de admin) -->
+    <div class="container my-5">
+        <div class="p-4 bg-white rounded-lg border shadow-sm" style="border-left: 6px solid #005BAA !important;">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <span class="badge badge-light border text-primary font-weight-bold mb-1">Curso Integrador I &bull; Sistemas Software UTP</span>
+                    <h5 class="font-weight-bold text-dark mb-1">Arquitectura Relacional Formal &bull; Java 17 + PostgreSQL Supabase</h5>
+                    <p class="text-muted small mb-0">
+                        Implementación formal en dos niveles clínicos: <code>historias_clinicas</code> (cabecera por paciente) y <code>detalle_historial_clinico</code> (atención médica vinculada a cita). Patrón MVC + DAO puro en backend Java con <code>PreparedStatement</code>, RBAC desacoplado y cliente reactivo Frontend.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-right mt-3 mt-lg-0">
+                    <a href="views/web/agendar.html" class="btn btn-essalud-primary font-weight-bold mb-2">
+                        <i class="fas fa-calendar-plus mr-1"></i> Portal del Asegurado
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Institucional EsSalud -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5 mb-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="badge badge-light text-primary px-3 py-1 font-weight-bold mr-2" style="font-size: 1.15rem;">EsSalud</span>
+                        <h5 class="mb-0 text-white font-weight-bold">Red Prestacional Lambayeque</h5>
+                    </div>
+                    <p class="small text-white-50">
+                        Seguro Social de Salud del Perú comprometido con la salud, seguridad social y bienestar integral de los asegurados de Chiclayo y la región Lambayeque.
+                    </p>
+                    <p class="small text-white-50 mb-1">
+                        <i class="fas fa-map-marker-alt mr-2 text-info"></i> Sede Central: Av. Salaverry 1280, Chiclayo
+                    </p>
+                    <p class="small text-white-50">
+                        <i class="fas fa-phone mr-2 text-success"></i> Central de Emergencias: 107 (Gratuito las 24 horas)
+                    </p>
+                </div>
+                <div class="col-lg-3 col-6 mb-4">
+                    <h5 class="font-weight-bold mb-3 text-white">Accesos Rápidos</h5>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="views/web/agendar.html" class="text-white-50 hover-white"><i class="fas fa-chevron-right mr-1 text-info"></i> Portal del Paciente</a></li>
+                        <li class="mb-2"><a href="views/web/agendar.html#mis-citas" class="text-white-50 hover-white"><i class="fas fa-chevron-right mr-1 text-info"></i> Consultar mis Citas</a></li>
+                        <li class="mb-2"><a href="#sedes" class="text-white-50 hover-white"><i class="fas fa-chevron-right mr-1 text-info"></i> Directorio de Sedes</a></li>
+                        <li class="mb-2"><a href="#estadisticas" class="text-white-50 hover-white"><i class="fas fa-chevron-right mr-1 text-info"></i> Red Lambayeque</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-6 mb-4">
+                    <h5 class="font-weight-bold mb-3 text-white">Fono EsSalud Chiclayo</h5>
+                    <div class="p-3 rounded-lg mb-3" style="background: rgba(255, 255, 255, 0.08);">
+                        <p class="text-white font-weight-bold h4 mb-1"><i class="fas fa-phone-volume mr-2 text-info"></i> (074) 481070</p>
+                        <p class="small text-white-50 mb-0">Atención telefónica de turnos y orientación médica de lunes a domingo.</p>
+                    </div>
+                    <span class="badge badge-success px-3 py-1 font-weight-bold">Servicios Web Disponibles 24/7</span>
+                </div>
+            </div>
+            <div class="footer-bottom text-center text-white-50 pt-4 mt-3 border-top border-white-50">
+                <!-- Copyright con doble clic para acceso oculto del personal -->
+                <p class="mb-0 small">
+                    <span id="copyright-essalud" class="copyright-hidden" ondblclick="accesOcultoPersonal()" title="">
+                        &copy; 2026 EsSalud - Red Prestacional Lambayeque | Sistema de Admisión y Citas Hospitalarias Chiclayo.
+                    </span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/supabase-client.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        function llenarDniHero(dni) {
+            document.getElementById('dni-rapido-input').value = dni;
+        }
+
+        function redirigirCitaConDni() {
+            const dni = document.getElementById('dni-rapido-input').value.trim();
+            const sede = document.getElementById('sede-rapida-select').value;
+            if (dni) {
+                sessionStorage.setItem('prefill_dni', dni);
+                sessionStorage.setItem('prefill_sede', sede);
+                window.location.href = 'views/web/agendar.html';
+            }
+        }
+
+        // ============================================================
+        // ACCESO OCULTO AL SISTEMA INTERNO DEL PERSONAL
+        // Activar con: Ctrl+Shift+L  O  Doble clic en el copyright
+        // ============================================================
+        function accesOcultoPersonal() {
+            window.location.href = 'views/admin/login.html';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && e.key === 'L') {
+                e.preventDefault();
+                accesOcultoPersonal();
+            }
+        });
+    </script>
+</body>
+</html>

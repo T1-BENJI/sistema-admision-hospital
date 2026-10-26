@@ -1,0 +1,379 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --essalud-primary: #005BAA;      /* Azul Institucional EsSalud */
+    --essalud-dark: #003366;         /* Azul Marino Profundo */
+    --essalud-light: #e6f0fa;        /* Fondo Azul Muy Claro */
+    --essalud-accent: #008CD2;       /* Celeste Oficial */
+    --essalud-teal: #00A3AD;         /* Turquesa Salud */
+    --essalud-gray: #f8fafc;         /* Fondo Gris Suave */
+    --essalud-text: #1e293b;
+    --card-shadow: 0 10px 25px -5px rgba(0, 51, 102, 0.08), 0 8px 10px -6px rgba(0, 51, 102, 0.05);
+    --hover-shadow: 0 20px 25px -5px rgba(0, 91, 170, 0.15), 0 10px 10px -5px rgba(0, 91, 170, 0.08);
+    --border-radius: 10px;
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--essalud-gray);
+    color: var(--essalud-text);
+    line-height: 1.6;
+}
+
+/* Top Institutional Banner */
+.top-gov-bar {
+    background-color: #0b1f3a;
+    color: #cbd5e1;
+    font-size: 0.82rem;
+    padding: 6px 0;
+}
+
+.top-gov-bar a {
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+/* Navbar EsSalud */
+.navbar-custom {
+    background: #ffffff;
+    border-bottom: 4px solid var(--essalud-primary);
+    box-shadow: 0 4px 15px rgba(0, 51, 102, 0.07);
+    padding: 0.85rem 1rem;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    color: var(--essalud-dark) !important;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar-brand .brand-logo-badge {
+    background: var(--essalud-primary);
+    color: #ffffff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    font-size: 1.15rem;
+}
+
+.nav-link {
+    font-weight: 600;
+    color: #334155 !important;
+    padding: 0.5rem 1rem !important;
+    transition: var(--transition);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--essalud-primary) !important;
+}
+
+/* Hero Section Institucional EsSalud */
+.hero-essalud {
+    background: linear-gradient(135deg, var(--essalud-dark) 0%, var(--essalud-primary) 65%, var(--essalud-accent) 100%);
+    color: white;
+    padding: 4.5rem 0 4rem;
+    border-radius: 0 0 25px 25px;
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-essalud::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -15%;
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    opacity: 0.94;
+    margin-bottom: 1.8rem;
+    max-width: 680px;
+}
+
+/* Quick Access Cards */
+.feature-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid var(--essalud-primary);
+    border-radius: var(--border-radius);
+    padding: 2rem 1.5rem;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+    height: 100%;
+    text-align: center;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+    border-top-color: var(--essalud-accent);
+}
+
+.feature-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background-color: var(--essalud-light);
+    color: var(--essalud-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    margin-bottom: 1.2rem;
+    transition: var(--transition);
+}
+
+.feature-card:hover .feature-icon {
+    background-color: var(--essalud-primary);
+    color: #ffffff;
+    transform: scale(1.08);
+}
+
+/* Hospital Center Cards (Chiclayo) */
+.center-card {
+    background: #ffffff;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    border-left: 5px solid var(--essalud-primary);
+    box-shadow: var(--card-shadow);
+    margin-bottom: 1.2rem;
+    transition: var(--transition);
+}
+
+.center-card:hover {
+    border-left-color: var(--essalud-accent);
+    transform: translateX(4px);
+}
+
+/* Buttons */
+.btn-essalud-primary {
+    background-color: var(--essalud-primary);
+    border-color: var(--essalud-primary);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.65rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 91, 170, 0.3);
+    transition: var(--transition);
+}
+
+.btn-essalud-primary:hover {
+    background-color: var(--essalud-dark);
+    border-color: var(--essalud-dark);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 51, 102, 0.4);
+}
+
+.btn-essalud-outline {
+    background-color: transparent;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.btn-essalud-outline:hover {
+    background-color: #ffffff;
+    color: var(--essalud-dark);
+}
+
+/* EsSalud 3-Step Wizard */
+.essalud-wizard-card {
+    background: #ffffff;
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    box-shadow: var(--card-shadow);
+    border: 1px solid #e2e8f0;
+}
+
+.wizard-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+.wizard-step {
+    text-align: center;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.wizard-step .step-num {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #e2e8f0;
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    transition: var(--transition);
+}
+
+.wizard-step.active .step-num {
+    background-color: var(--essalud-primary);
+    color: #ffffff;
+    box-shadow: 0 0 0 5px rgba(0, 91, 170, 0.2);
+}
+
+.wizard-step.completed .step-num {
+    background-color: #10b981;
+    color: #ffffff;
+}
+
+.wizard-step .step-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.wizard-step.active .step-label {
+    color: var(--essalud-dark);
+}
+
+/* Time Slot Selection */
+.slot-btn {
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    background: #fff;
+    transition: var(--transition);
+    margin-bottom: 0.8rem;
+}
+
+.slot-btn:hover {
+    border-color: var(--essalud-primary);
+    background-color: var(--essalud-light);
+}
+
+.slot-btn.selected {
+    border-color: var(--essalud-dark);
+    background-color: var(--essalud-primary);
+    color: #fff;
+}
+
+/* Official Digital Ticket / Pase de Atención */
+.ticket-essalud {
+    background: #ffffff;
+    border: 2px dashed #005baa;
+    border-radius: 12px;
+    padding: 1.8rem;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.ticket-header {
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 1rem;
+    margin-bottom: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ticket-qr {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 10px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+/* Footer */
+.footer-custom {
+    background-color: var(--essalud-dark);
+    color: #94a3b8;
+    padding: 3.5rem 0 1.5rem;
+    margin-top: 5rem;
+    border-top: 5px solid var(--essalud-primary);
+}
+
+.footer-custom h5 {
+    color: #f8fafc;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+}
+
+.footer-bottom {
+    border-top: 1px solid #1e3a5f;
+    padding-top: 1.5rem;
+    margin-top: 2rem;
+    font-size: 0.88rem;
+}
+
+/* Quick Day Selection Chips */
+.quick-day-chip {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    transition: var(--transition);
+    margin-right: 6px;
+    margin-bottom: 6px;
+}
+
+.quick-day-chip:hover {
+    border-color: var(--essalud-primary);
+    color: var(--essalud-primary);
+    background-color: var(--essalud-light);
+}
+
+.quick-day-chip.active {
+    background-color: var(--essalud-primary);
+    color: #ffffff;
+    border-color: var(--essalud-primary);
+    box-shadow: 0 2px 8px rgba(0, 91, 170, 0.25);
+}
+
+/* Print Rules for Official Ticket */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .ticket-essalud, .ticket-essalud * {
+        visibility: visible;
+    }
+    .ticket-essalud {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: 2px solid #005BAA !important;
+        box-shadow: none !important;
+    }
+    .modal-footer, .navbar, .top-gov-bar, .footer-custom {
+        display: none !important;
+    }
+}

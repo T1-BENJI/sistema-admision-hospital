@@ -1,0 +1,27 @@
+# Compilación Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs
+*.log
+
+# IDEs y Editores
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Sistema Operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos de entorno y temporales
+*.tmp
+*.bak
+.env

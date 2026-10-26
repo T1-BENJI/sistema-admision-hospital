@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Personal Médico - EsSalud Red Lambayeque</title>
+    <!-- AdminLTE 3 & Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+    <!-- Font Awesome 5 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+    <!-- Custom CSS Institucional EsSalud -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/custom-admin.css">
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+</head>
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+
+    <!-- Navbar Superior -->
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+            </li>
+            <li class="nav-item d-none d-sm-inline-block">
+                <a href="../web/agendar.html" class="nav-link text-primary font-weight-bold">
+                    <i class="fas fa-calendar-plus mr-1"></i> Agendamiento Web EsSalud
+                </a>
+            </li>
+            <li class="nav-item d-none d-sm-inline-block">
+                <a href="../../index.html" class="nav-link text-muted">
+                    <i class="fas fa-external-link-alt mr-1"></i> Portal EsSalud en Línea
+                </a>
+            </li>
+        </ul>
+
+        <ul class="navbar-nav ml-auto align-items-center">
+            <li class="nav-item mr-3">
+                <span class="badge badge-primary px-3 py-2 font-weight-bold" style="background-color: #005BAA;">
+                    <i class="fas fa-hospital mr-1"></i> Red Prestacional Lambayeque &bull; Chiclayo
+                </span>
+            </li>
+            <li class="nav-item">
+                <a href="login.html" class="btn btn-xs btn-outline-danger px-3 py-1 font-weight-bold">
+                    <i class="fas fa-sign-out-alt mr-1"></i> Salir
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Sidebar Lateral EsSalud -->
+    <aside class="main-sidebar sidebar-dark-primary elevation-4">
+        <a href="dashboard.html" class="brand-link">
+            <span class="brand-logo-badge ml-3 mr-2 px-2 py-1" style="background: #008CD2; font-size: 0.9rem;">EsSalud</span>
+            <span class="brand-text font-weight-bold" style="font-size: 1.05rem;">Red Chiclayo</span>
+        </a>
+
+        <div class="sidebar">
+            <div class="user-panel mt-3 pb-3 mb-3 d-flex align-items-center">
+                <div class="image text-white ml-3">
+                    <i class="fas fa-user-md fa-2x text-info"></i>
+                </div>
+                <div class="info">
+                    <a href="#" class="d-block font-weight-bold text-white">Coordinación Médica</a>
+                    <span class="badge badge-info badge-xs">Cuerpo Médico</span>
+                </div>
+            </div>
+
+            <!-- Menú de Navegación Sincronizado -->
+            <nav class="mt-2">
+                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
+                    <li class="nav-item">
+                        <a href="dashboard.html" class="nav-link">
+                            <i class="nav-icon fas fa-chart-pie"></i>
+                            <p>Tablero de Control</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="admision.html" class="nav-link">
+                            <i class="nav-icon fas fa-id-card"></i>
+                            <p>Padrón de Asegurados</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="medicos.html" class="nav-link active">
+                            <i class="nav-icon fas fa-user-md"></i>
+                            <p>Gestión de Médicos</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="agendas.html" class="nav-link">
+                            <i class="nav-icon fas fa-calendar-alt"></i>
+                            <p>Programación Médica</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="consulta-medica.html" class="nav-link">
+                            <i class="nav-icon fas fa-stethoscope"></i>
+                            <p>Consulta Médica (BPMN)</p>
+                        </a>
+                    </li>
+                    <li class="nav-header font-weight-bold text-muted mt-2">PORTAL ASEGURADO</li>
+                    <li class="nav-item">
+                        <a href="../web/agendar.html" class="nav-link">
+                            <i class="nav-icon fas fa-ticket-alt text-warning"></i>
+                            <p>Nueva Cita / Pase QR</p>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <div class="content-wrapper">
+        <div class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2 align-items-center">
+                    <div class="col-sm-6">
+                        <h1 class="m-0 text-dark font-weight-bold">
+                            <i class="fas fa-user-md text-primary mr-2"></i> Gestión y Alta de Personal Médico
+                        </h1>
+                        <p class="text-muted small mb-0">Registro, asignación de colegiatura (CMP) y especialidades para consulta externa.</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="dashboard.html">Admin</a></li>
+                            <li class="breadcrumb-item active">Médicos</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="content">
+            <div class="container-fluid">
+
+                <div id="alert-box-medicos" class="d-none"></div>
+
+                <!-- Tarjetas Informativas / Métricas de Cuerpo Médico -->
+                <div class="row">
+                    <div class="col-lg-4 col-6">
+                        <div class="small-box bg-white border elevation-1">
+                            <div class="inner pl-3 pt-3">
+                                <h3 class="font-weight-bold text-primary mb-0" id="kpi-total-medicos">12</h3>
+                                <p class="text-muted mb-2 font-weight-bold">Médicos Colegiados Activos</p>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-stethoscope text-primary" style="opacity: 0.2; font-size: 60px;"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-6">
+                        <div class="small-box bg-white border elevation-1">
+                            <div class="inner pl-3 pt-3">
+                                <h3 class="font-weight-bold text-success mb-0" id="kpi-especialidades-cubiertas">5</h3>
+                                <p class="text-muted mb-2 font-weight-bold">Especialidades con Turnos</p>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-hospital-user text-success" style="opacity: 0.2; font-size: 60px;"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-12">
+                        <div class="small-box bg-white border elevation-1">
+                            <div class="inner pl-3 pt-3">
+                                <h3 class="font-weight-bold text-info mb-0">100%</h3>
+                                <p class="text-muted mb-2 font-weight-bold">Acreditación CMP Vigente</p>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-award text-info" style="opacity: 0.2; font-size: 60px;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra de Búsqueda y Botón + Nuevo Médico -->
+                <div class="card card-hospital mb-4">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-7">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text bg-white border-right-0"><i class="fas fa-search text-muted"></i></span>
+                                    </div>
+                                    <input type="text" id="filtro-medico-texto" class="form-control form-control-lg border-left-0" placeholder="Buscar por Nombre, CMP, Especialidad o Correo Institucional...">
+                                </div>
+                            </div>
+                            <div class="col-md-5 text-md-right mt-3 mt-md-0">
+                                <button type="button" class="btn btn-outline-secondary btn-lg mr-2" id="btn-recargar-medicos">
+                                    <i class="fas fa-sync-alt mr-1"></i> Actualizar
+                                </button>
+                                <button type="button" class="btn btn-essalud-primary btn-lg px-4" data-toggle="modal" data-target="#modalNuevoMedico">
+                                    <i class="fas fa-user-plus mr-1"></i> + Nuevo Médico
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla de Personal Médico Registrado -->
+                <div class="card card-hospital">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h3 class="card-title font-weight-bold mb-0">
+                            <i class="fas fa-user-md text-primary mr-2"></i> Padrón de Personal Médico - EsSalud Chiclayo
+                        </h3>
+                        <span class="badge badge-primary px-3 py-2 font-weight-bold" id="badge-total-medicos">Cargando...</span>
+                    </div>
+                    <div class="card-body table-responsive p-0">
+                        <table class="table table-hover table-custom text-nowrap" id="tabla-medicos">
+                            <thead>
+                                <tr>
+                                    <th>Médico Especialista</th>
+                                    <th>Colegiatura (CMP)</th>
+                                    <th>Especialidad</th>
+                                    <th>Correo Institucional</th>
+                                    <th>Teléfono / Celular</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-medicos">
+                                <tr>
+                                    <td colspan="7" class="text-center py-4 text-muted">
+                                        <i class="fas fa-spinner fa-spin mr-2"></i> Conectando con Supabase y cargando catálogo de médicos...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal Formulario: + Nuevo Médico -->
+    <div class="modal fade" id="modalNuevoMedico" tabindex="-1" role="dialog" aria-labelledby="modalNuevoMedicoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content shadow-lg border-0" style="border-radius: 12px; overflow: hidden;">
+                <div class="modal-header text-white" style="background-color: #005BAA;">
+                    <h5 class="modal-title font-weight-bold" id="modalNuevoMedicoLabel">
+                        <i class="fas fa-user-md mr-2"></i> Alta de Nuevo Personal Médico &bull; Red Lambayeque
+                    </h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Cerrar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="form-nuevo-medico">
+                    <div class="modal-body p-4">
+                        <div class="alert alert-info py-2 px-3 small mb-3">
+                            <i class="fas fa-info-circle mr-1"></i> El registro se procesará mediante una <strong>transacción atómica</strong> vinculando la cuenta institucional de usuario (Rol: Médico) y los datos de colegiatura (CMP).
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label class="font-weight-600 text-dark">Nombres Completos <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="reg-med-nombres" placeholder="Ej: Ana Lucía" required>
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label class="font-weight-600 text-dark">Apellidos Completos <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="reg-med-apellidos" placeholder="Ej: Quispe Roldán" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label class="font-weight-600 text-dark">Número de Colegiatura (CMP) <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text font-weight-bold bg-light">CMP-</span>
+                                    </div>
+                                    <input type="text" class="form-control" id="reg-med-cmp" placeholder="Ej: 45892" maxlength="8" required>
+                                </div>
+                                <small class="text-muted">Obligatorio según el Colegio Médico del Perú.</small>
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label class="font-weight-600 text-dark">Especialidad Médica <span class="text-danger">*</span></label>
+                                <select class="form-control" id="reg-med-especialidad" required>
+                                    <option value="">-- Cargando Especialidades... --</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label class="font-weight-600 text-dark">Correo Institucional EsSalud <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="reg-med-correo" placeholder="usuario@essalud.gob.pe" required>
+                                <small class="text-muted">Formato oficial: <code>@essalud.gob.pe</code></small>
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label class="font-weight-600 text-dark">Teléfono / Celular de Contacto <span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control" id="reg-med-telefono" placeholder="Ej: 978123456" maxlength="9" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 form-group mb-0">
+                                <label class="font-weight-600 text-dark">Contraseña Inicial por Defecto</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control bg-light font-weight-bold" id="reg-med-password" value="Medico2026!" readonly>
+                                    <div class="input-group-append">
+                                        <span class="input-group-text"><i class="fas fa-lock text-muted"></i></span>
+                                    </div>
+                                </div>
+                                <small class="text-muted">El médico deberá cambiar esta clave en su primer inicio de sesión.</small>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer bg-light px-4 py-3">
+                        <button type="button" class="btn btn-secondary px-3" data-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-essalud-primary px-4 font-weight-bold" id="btn-guardar-medico">
+                            <i class="fas fa-save mr-1"></i> Guardar y Habilitar Médico
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Institucional EsSalud -->
+    <footer class="main-footer">
+        <strong>EsSalud &copy; 2026.</strong> Red Prestacional Lambayeque | Gestión del Cuerpo Médico y Turnos Asistenciales.
+    </footer>
+</div>
+
+<!-- Scripts Oficiales -->
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+
+<!-- Supabase JS Client & Lógica de Integración -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../assets/js/supabase-client.js"></script>
+<script src="../../assets/js/auth.js"></script>
+<script src="../../assets/js/export-print.js"></script>
+<script src="../../assets/js/main.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const sesion = Auth.protegerVista('verMedicos');
+        if (!sesion) return;
+        Auth.renderizarNavbarUsuario();
+    });
+</script>
+</body>
+</html>

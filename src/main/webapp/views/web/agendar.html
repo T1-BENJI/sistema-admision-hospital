@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal del Paciente - EsSalud Red Lambayeque | Chiclayo</title>
+    <!-- Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <!-- Font Awesome 5 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        .portal-nav-tab {
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 14px 24px;
+            border-radius: 12px 12px 0 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #475569;
+            background: #e2e8f0;
+            border: none;
+            margin-right: 6px;
+        }
+        .portal-nav-tab:hover {
+            background: #cbd5e1;
+            color: #0f172a;
+        }
+        .portal-nav-tab.active {
+            background: #ffffff;
+            color: #005BAA;
+            box-shadow: 0 -4px 10px rgba(0, 91, 170, 0.08);
+            border-top: 4px solid #005BAA;
+        }
+        .slot-btn {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px 18px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            background: #ffffff;
+            height: 100%;
+        }
+        .slot-btn:hover {
+            border-color: #008CD2;
+            box-shadow: 0 4px 12px rgba(0, 140, 210, 0.15);
+            transform: translateY(-2px);
+        }
+        .slot-btn.selected {
+            border-color: #005BAA;
+            background-color: #f0f7ff;
+            box-shadow: 0 0 0 3px rgba(0, 91, 170, 0.25);
+        }
+        .summary-card {
+            background: #ffffff;
+            border: 1px solid #dbeafe;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 51, 102, 0.05);
+        }
+        .summary-header {
+            background: linear-gradient(135deg, #003366 0%, #005BAA 100%);
+            color: #ffffff;
+            border-radius: 12px 12px 0 0;
+            padding: 14px 20px;
+        }
+        .ticket-essalud {
+            border: 2px dashed #005BAA;
+            border-radius: 12px;
+            padding: 24px;
+            background: #ffffff;
+        }
+        .quick-dni-badge {
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .quick-dni-badge:hover {
+            opacity: 0.85;
+            transform: scale(1.04);
+        }
+        .card-asegurado-confirmado {
+            border: 2px solid #005BAA;
+            border-radius: 10px;
+            background: linear-gradient(to right, #f8fafc, #eff6ff);
+        }
+        .cita-row-card {
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #005BAA;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+            background: #ffffff;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+        .cita-row-card:hover {
+            box-shadow: 0 6px 16px rgba(0, 51, 102, 0.08);
+            border-left-color: #008CD2;
+        }
+        .cita-row-card.cancelada {
+            border-left-color: #94a3b8;
+            opacity: 0.75;
+            background: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra Oficial Institucional EsSalud -->
+    <div class="top-gov-bar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <i class="fas fa-landmark mr-1"></i> EsSalud Perú &bull; <strong>Plataforma Oficial del Asegurado</strong>
+            </div>
+            <div class="d-none d-sm-block">
+                <span>Red Prestacional Lambayeque &bull; Chiclayo &bull; Fono: <strong>(074) 481070</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegación Superior -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html">
+                <span class="brand-logo-badge">EsSalud</span>
+                <span style="font-size: 1.15rem; font-weight: 700; color: #003366;">
+                    Portal del Paciente
+                </span>
+            </a>
+            <div class="ml-auto d-flex align-items-center">
+                <a href="../../index.html" class="btn btn-sm btn-outline-secondary mr-2">
+                    <i class="fas fa-home mr-1"></i> Portada
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Encabezado de Sección Institucional -->
+    <div class="py-4 mb-4 text-white" style="background: linear-gradient(135deg, #003366 0%, #005BAA 65%, #008CD2 100%);">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2 class="font-weight-bold mb-1"><i class="fas fa-calendar-check mr-2"></i> Atención Médica sin Filas de Madrugada</h2>
+                    <p class="mb-0 text-white-50">Reserva de citas ambulatorias, visualización de bloques disponibles en tiempo real y consulta de citas activas.</p>
+                </div>
+                <div class="col-md-4 text-md-right mt-3 mt-md-0">
+                    <span class="badge badge-light text-primary px-3 py-2 font-weight-bold">
+                        <i class="fas fa-clock mr-1"></i> Servicio Web 24 Horas
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal con Tabs: Agendar Cita / Mis Citas -->
+    <div class="container mb-5">
+        
+        <!-- Pestañas Principales del Portal del Paciente -->
+        <div class="d-flex mb-0">
+            <button type="button" class="portal-nav-tab active" id="tab-btn-agendar" onclick="cambiarTabPortal('agendar')">
+                <i class="fas fa-calendar-plus mr-2 text-primary"></i> 📅 Agendar Nueva Cita
+            </button>
+            <button type="button" class="portal-nav-tab" id="tab-btn-miscitas" onclick="cambiarTabPortal('miscitas')">
+                <i class="fas fa-search mr-2 text-info"></i> 🔍 Consultar / Cancelar mi Cita
+            </button>
+        </div>
+
+        <!-- VISTA 1: FLUJO GUIADO DE AGENDAMIENTO -->
+        <div id="vista-agendar-cita" class="essalud-wizard-card" style="border-top-left-radius: 0;">
+            
+            <div id="alert-box-essalud" class="d-none"></div>
+
+            <!-- Stepper EsSalud -->
+            <div class="wizard-steps">
+                <div class="wizard-step active" id="step-indicator-1">
+                    <div class="step-num">1</div>
+                    <div class="step-label">Validar Identidad</div>
+                </div>
+                <div class="wizard-step" id="step-indicator-2">
+                    <div class="step-num">2</div>
+                    <div class="step-label">Sede y Calendario</div>
+                </div>
+                <div class="wizard-step" id="step-indicator-3">
+                    <div class="step-num">3</div>
+                    <div class="step-label">Pase Digital QR</div>
+                </div>
+            </div>
+
+            <form id="form-agendar-essalud">
+                
+                <!-- PASO 1: Validación Ágil por DNI y Fecha de Nacimiento -->
+                <div id="paso-1-content" class="step-content">
+                    <h5 class="font-weight-bold mb-2" style="color: #003366;">
+                        <i class="fas fa-id-card text-primary mr-2"></i> Paso 1: Validación de Identidad del Asegurado
+                    </h5>
+                    <p class="text-muted small mb-3">
+                        Para garantizar la seguridad de su historial médico, ingrese su <strong>DNI de 8 dígitos</strong> y su <strong>Fecha de Nacimiento</strong> registrada en EsSalud.
+                    </p>
+
+                    <!-- Acceso rápido a asegurados registrados para prueba -->
+                    <div class="mb-3 p-2 bg-light rounded border">
+                        <span class="small font-weight-bold text-muted mr-2"><i class="fas fa-bolt text-warning mr-1"></i> Asegurados para prueba rápida:</span>
+                        <span class="badge badge-primary quick-dni-badge mr-1" onclick="usarDniRapido('74859612', '1995-04-12')">74859612 (Carlos Mendoza &bull; 1995-04-12)</span>
+                        <span class="badge badge-info quick-dni-badge mr-1" onclick="usarDniRapido('70000001', '1960-08-28')">70000001 (Pedro López &bull; 1960-08-28)</span>
+                        <span class="badge badge-secondary quick-dni-badge mr-1" onclick="usarDniRapido('70000002', '1985-03-14')">70000002 (María Fernández &bull; 1985-03-14)</span>
+                        <span class="badge badge-dark quick-dni-badge" onclick="usarDniRapido('70000003', '1990-11-20')">70000003 (Jorge Ramírez &bull; 1990-11-20)</span>
+                    </div>
+
+                    <div class="form-row align-items-end mb-3">
+                        <div class="form-group col-md-5 mb-md-0">
+                            <label class="font-weight-bold">Número de DNI (8 dígitos) <span class="text-danger">*</span></label>
+                            <input type="text" id="asegurado-dni" class="form-control form-control-lg" placeholder="8 dígitos numéricos" maxlength="8" pattern="[0-9]{8}" value="74859612" required>
+                        </div>
+                        <div class="form-group col-md-4 mb-md-0">
+                            <label class="font-weight-bold">Fecha de Nacimiento <span class="text-danger">*</span></label>
+                            <input type="date" id="asegurado-fechanac" class="form-control form-control-lg" value="1995-04-12" required>
+                        </div>
+                        <div class="form-group col-md-3 mb-md-0">
+                            <button type="button" id="btn-verificar-dni" class="btn btn-essalud-primary btn-lg btn-block">
+                                <i class="fas fa-search mr-1"></i> Validar Identidad
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Limpia de Identidad Confirmada -->
+                    <div id="card-acreditacion-resumen" class="card card-asegurado-confirmado mb-4 d-none">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                                <div>
+                                    <span class="badge badge-success px-3 py-1 font-weight-bold" id="acred-estado">
+                                        <i class="fas fa-check-circle mr-1"></i> ACREDITACIÓN VIGENTE
+                                    </span>
+                                </div>
+                                <span class="text-primary font-weight-bold small">Red Prestacional Lambayeque</span>
+                            </div>
+                            <div class="row align-items-center">
+                                <div class="col-md-4 mb-2">
+                                    <strong class="text-muted small d-block">Asegurado Titular:</strong>
+                                    <span id="acred-nombre" class="h5 font-weight-bold text-dark mb-0">Carlos Alberto Mendoza Silva</span>
+                                </div>
+                                <div class="col-md-2 mb-2">
+                                    <strong class="text-muted small d-block">Documento DNI:</strong>
+                                    <span id="acred-dni" class="h6 font-weight-bold text-dark">74859612</span>
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <strong class="text-muted small d-block">Teléfono de Contacto:</strong>
+                                    <span id="acred-telefono" class="h6 font-weight-bold text-dark">912345678</span>
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <strong class="text-muted small d-block">Grupo Sanguíneo:</strong>
+                                    <span id="acred-grupo-sang" class="badge badge-danger px-2 py-1 font-weight-bold">O+</span>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <strong class="text-muted small d-block">Tipo de Cobertura:</strong>
+                                    <span id="acred-seguro" class="font-weight-600 text-primary">+SEGURO (Regular Titular)</span>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <strong class="text-muted small d-block">Centro de Adscripción:</strong>
+                                    <span id="acred-centro" class="font-weight-600 text-dark">Hospital Nacional Almanzor Aguinaga Asenjo</span>
+                                </div>
+                                <div class="col-12 mt-2 pt-2 border-top">
+                                    <strong class="text-muted small d-block">Antecedentes Clínicos / Alergias:</strong>
+                                    <span id="acred-antecedentes" class="small text-muted font-weight-bold">Hipertensión arterial controlada y rinitis alérgica.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Amigable si el DNI NO EXISTE -->
+                    <div id="card-dni-no-encontrado" class="alert alert-warning p-4 mb-4 d-none">
+                        <div class="d-flex align-items-start">
+                            <i class="fas fa-user-slash fa-2x text-warning mr-3 mt-1"></i>
+                            <div>
+                                <h6 class="font-weight-bold text-dark mb-1">El DNI ingresado no se encuentra en el padrón o la fecha de nacimiento no coincide</h6>
+                                <p class="small text-muted mb-3">Si usted es un asegurado nuevo o derechohabiente de la Red Lambayeque, puede registrarse de inmediato para continuar con su cita médica.</p>
+                                <button type="button" class="btn btn-primary btn-sm px-3" data-toggle="modal" data-target="#modalRegistroRapido">
+                                    <i class="fas fa-user-plus mr-1"></i> Registrarse como Nuevo Asegurado
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-right pt-3 border-top">
+                        <button type="button" id="btn-paso1-siguiente" class="btn btn-essalud-primary btn-lg px-4" disabled>
+                            Confirmar Identidad y Continuar <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PASO 2: Sede, Especialidad y Calendario Interactivo Dinámico -->
+                <div id="paso-2-content" class="step-content d-none">
+                    <h5 class="font-weight-bold mb-2" style="color: #003366;">
+                        <i class="fas fa-calendar-alt text-primary mr-2"></i> Paso 2: Selección de Sede, Especialidad y Bloques Disponibles
+                    </h5>
+                    <p class="text-muted small mb-4">Seleccione la sede hospitalaria y la especialidad deseada. Luego, elija la fecha para cargar en tiempo real los bloques en estado 'Disponible'.</p>
+
+                    <div class="row">
+                        <div class="form-group col-md-6 mb-3">
+                            <label class="font-weight-bold">Sede Asistencial de Atención <span class="text-danger">*</span></label>
+                            <select id="select-centro-asistencial" class="form-control form-control-lg" required>
+                                <option value="1" selected>Hospital Nacional Almanzor Aguinaga Asenjo (Nivel IV)</option>
+                                <option value="2">Policlínico Naylamp (Atención Primaria)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-6 mb-3">
+                            <label class="font-weight-bold">Especialidad Médica <span class="text-danger">*</span></label>
+                            <select id="select-especialidad-essalud" class="form-control form-control-lg" required>
+                                <option value="1" selected>Medicina General (Atención Primaria y Diagnóstico)</option>
+                                <option value="2">Pediatría (Control de Crecimiento y Salud Infantil)</option>
+                                <option value="3">Cardiología (Consulta Externa y Chequeo Cardiovascular)</option>
+                                <option value="17">Ginecología (Salud Integral de la Mujer y Obstetricia)</option>
+                                <option value="18">Traumatología (Sistema Musculoesquelético y Fracturas)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Selector Dinámico de Fecha (Hoy, Mañana, Días posteriores) -->
+                    <div class="p-3 bg-light rounded border mb-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <label class="font-weight-bold mb-1 text-dark">
+                                    <i class="fas fa-calendar-day text-primary mr-1"></i> Selector de Fecha (Calendario Dinámico):
+                                </label>
+                                <input type="date" id="input-fecha-cita-essalud" class="form-control form-control-lg" required>
+                                <small class="form-text text-muted" id="fecha-ayuda-texto">Fecha en formato estricto ISO YYYY-MM-DD sin desfase temporal.</small>
+                            </div>
+                            <div class="col-md-6 mt-3 mt-md-0">
+                                <label class="font-weight-bold mb-1 text-muted small d-block">Acceso Rápido a Fechas con Cupos:</label>
+                                <span class="quick-day-chip active" id="chip-dia-hoy" onclick="seleccionarFechaChip('hoy')">Hoy</span>
+                                <span class="quick-day-chip" id="chip-dia-manana" onclick="seleccionarFechaChip('manana')">Mañana</span>
+                                <span class="quick-day-chip" id="chip-dia-base" onclick="seleccionarFechaChip('proximo')">Próx. Día Hábil</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h6 class="font-weight-bold text-dark mb-3">
+                        <i class="far fa-clock text-primary mr-1"></i> Bloques Médicos en Estado 'Disponible' (Mínimo 4 Horas):
+                    </h6>
+                    <div class="row mb-4" id="contenedor-horarios-essalud">
+                        <!-- Bloques disponibles generados en tiempo real -->
+                    </div>
+
+                    <div class="d-flex justify-content-between pt-3 border-top">
+                        <button type="button" id="btn-paso2-atras" class="btn btn-outline-secondary px-4">
+                            <i class="fas fa-arrow-left mr-1"></i> Paso Anterior
+                        </button>
+                        <button type="button" id="btn-paso2-siguiente" class="btn btn-essalud-primary px-4" disabled>
+                            Continuar a Confirmación <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PASO 3: Resumen Visual Previo y Emisión de Pase Digital con QR -->
+                <div id="paso-3-content" class="step-content d-none">
+                    <h5 class="font-weight-bold mb-2" style="color: #003366;">
+                        <i class="fas fa-clipboard-check text-primary mr-2"></i> Paso 3: Confirmación de Cita y Emisión de Pase Digital
+                    </h5>
+                    <p class="text-muted small mb-4">Verifique el resumen de su cita médica. Al confirmar, el cupo se marcará como 'Ocupado' y se emitirá su Pase Digital Oficial con código QR.</p>
+
+                    <!-- Tarjeta de Resumen Previo Visual -->
+                    <div class="summary-card mb-4">
+                        <div class="summary-header d-flex justify-content-between align-items-center">
+                            <h6 class="font-weight-bold mb-0">
+                                <i class="fas fa-hospital-alt mr-2"></i> Comprobante de Reserva - EsSalud Red Lambayeque
+                            </h6>
+                            <span class="badge badge-warning text-dark font-weight-bold px-3 py-1" id="resumen-estado">
+                                Pendiente de Confirmación
+                            </span>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <strong class="text-muted small d-block">Asegurado(a):</strong>
+                                    <span id="resumen-paciente" class="h6 font-weight-bold text-dark d-block"></span>
+                                    <small class="text-muted">DNI: <span id="resumen-dni" class="font-weight-bold"></span> &bull; Tel: <span id="resumen-telefono"></span></small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <strong class="text-muted small d-block">Sede Hospitalaria:</strong>
+                                    <span id="resumen-centro" class="font-weight-600 text-dark"></span>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <strong class="text-muted small d-block">Especialidad Médica:</strong>
+                                    <span id="resumen-especialidad" class="badge badge-primary px-3 py-1 font-weight-bold" style="font-size: 0.95rem;"></span>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <strong class="text-muted small d-block">Médico Especialista Asignado:</strong>
+                                    <span id="resumen-medico" class="font-weight-bold text-dark"></span>
+                                    <small class="text-muted d-block" id="resumen-cmp"></small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <strong class="text-muted small d-block">Fecha de la Cita:</strong>
+                                    <span id="resumen-fecha" class="font-weight-bold text-primary" style="font-size: 1.05rem;"></span>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <strong class="text-muted small d-block">Horario Exacto de Turno:</strong>
+                                    <span id="resumen-horario" class="badge badge-info px-3 py-2 font-weight-bold" style="font-size: 1.05rem;"></span>
+                                </div>
+                                <div class="col-12 mt-2 pt-3 border-top">
+                                    <strong class="text-muted small d-block">Consultorio y Ubicación:</strong>
+                                    <span id="resumen-consultorio" class="font-weight-600 text-dark"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between pt-3 border-top">
+                        <button type="button" id="btn-paso3-atras" class="btn btn-outline-secondary px-4">
+                            <i class="fas fa-arrow-left mr-1"></i> Modificar Horario
+                        </button>
+                        <button type="button" id="btn-confirmar-cita-essalud" class="btn btn-success btn-lg px-5 font-weight-bold">
+                            <i class="fas fa-check-circle mr-2"></i> Confirmar Reserva Atómica y Emitir Pase QR
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- VISTA 2: MÓDULO "MIS CITAS" (Consulta y Cancelación Atómica) -->
+        <div id="vista-mis-citas" class="essalud-wizard-card d-none" style="border-top-left-radius: 0;">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                <div>
+                    <h5 class="font-weight-bold mb-1" style="color: #003366;">
+                        <i class="fas fa-calendar-alt text-primary mr-2"></i> Consulta de Mis Citas Programadas
+                    </h5>
+                    <p class="text-muted small mb-0">Consulte sus citas médicas activas y gestione cancelaciones para liberar automáticamente el turno.</p>
+                </div>
+            </div>
+
+            <div id="alert-box-miscitas" class="d-none"></div>
+
+            <div class="p-3 bg-light rounded border mb-4">
+                <div class="row align-items-end">
+                    <div class="col-md-7 mb-3 mb-md-0">
+                        <label class="font-weight-bold text-dark small mb-1">Ingrese su Documento Nacional de Identidad (DNI):</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text bg-white"><i class="fas fa-id-card text-muted"></i></span>
+                            </div>
+                            <input type="text" id="miscitas-dni-input" class="form-control form-control-lg" placeholder="DNI de 8 dígitos (ej: 74859612)" maxlength="8" pattern="[0-9]{8}" value="74859612">
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <button type="button" class="btn btn-essalud-primary btn-lg btn-block font-weight-bold" id="btn-consultar-miscitas" onclick="consultarMisCitas()">
+                            <i class="fas fa-search mr-1"></i> Consultar Mis Citas
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-2 pt-2 border-top small text-muted">
+                    <span class="mr-2 font-weight-bold"><i class="fas fa-bolt text-warning mr-1"></i> DNI de prueba:</span>
+                    <a href="#" class="badge badge-light border text-primary mr-1" onclick="consultarMisCitasRapido('74859612'); return false;">74859612 (Carlos Mendoza)</a>
+                    <a href="#" class="badge badge-light border text-info" onclick="consultarMisCitasRapido('70000001'); return false;">70000001 (Pedro López)</a>
+                </div>
+            </div>
+
+            <!-- Contenedor de la lista de citas -->
+            <div id="contenedor-mis-citas-lista">
+                <div class="text-center py-5 text-muted">
+                    <i class="fas fa-calendar-times fa-3x text-secondary mb-2"></i>
+                    <p class="mb-0">Ingrese su DNI y presione "Consultar Mis Citas" para ver sus reservas registradas.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal Registro Rápido si no existe -->
+    <div class="modal fade" id="modalRegistroRapido" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white" style="background-color: #005BAA !important;">
+                    <h5 class="modal-title font-weight-bold">
+                        <i class="fas fa-user-plus mr-2"></i> Registro Rápido de Asegurado
+                    </h5>
+                    <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="form-registro-rapido">
+                        <div class="form-group">
+                            <label class="font-weight-600">DNI (8 dígitos) <span class="text-danger">*</span></label>
+                            <input type="text" id="rapido-dni" class="form-control" maxlength="8" pattern="[0-9]{8}" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="font-weight-600">Nombres Completos <span class="text-danger">*</span></label>
+                            <input type="text" id="rapido-nombres" class="form-control" required placeholder="Nombres">
+                        </div>
+                        <div class="form-group">
+                            <label class="font-weight-600">Apellidos (Paterno y Materno) <span class="text-danger">*</span></label>
+                            <input type="text" id="rapido-apellidos" class="form-control" required placeholder="Apellidos">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-6">
+                                <label class="font-weight-600">Teléfono <span class="text-danger">*</span></label>
+                                <input type="tel" id="rapido-telefono" class="form-control" maxlength="9" required placeholder="912345678">
+                            </div>
+                            <div class="form-group col-6">
+                                <label class="font-weight-600">Fecha Nacimiento <span class="text-danger">*</span></label>
+                                <input type="date" id="rapido-fechanac" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="font-weight-600">Correo Electrónico</label>
+                            <input type="email" id="rapido-correo" class="form-control" placeholder="correo@ejemplo.com">
+                        </div>
+                        <div class="text-right pt-2 border-top">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-essalud-primary px-4 font-weight-bold">
+                                Acreditar y Continuar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Oficial de Pase / Ticket Digital EsSalud con Código QR -->
+    <div class="modal fade" id="modalTicketEsSalud" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content border-0">
+                <div class="modal-header bg-primary text-white" style="background-color: #005BAA !important;">
+                    <h5 class="modal-title font-weight-bold">
+                        <i class="fas fa-ticket-alt mr-2"></i> Pase Digital de Atención Médica - EsSalud Chiclayo
+                    </h5>
+                    <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="ticket-essalud" id="comprobante-pase-imprimible">
+                        <div class="ticket-header d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                            <div>
+                                <h4 class="font-weight-bold mb-0" style="color: #003366;">Seguro Social de Salud - EsSalud</h4>
+                                <span class="text-muted small font-weight-bold">Red Prestacional Lambayeque &bull; Sistema de Admisión y Citas</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="badge badge-primary px-3 py-2 font-weight-bold" style="font-size: 1.1rem;" id="ticket-codigo">
+                                    CIT-000015
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Metadatos de Turno, ETA y Estado -->
+                        <div class="row mb-3 p-2 bg-light rounded text-center">
+                            <div class="col-md-4 mb-2 mb-md-0">
+                                <strong class="small text-muted d-block">Número de Turno:</strong>
+                                <span class="badge badge-info px-3 py-1 font-weight-bold" style="font-size: 1.1rem;" id="ticket-turno">Turno T-04</span>
+                            </div>
+                            <div class="col-md-4 mb-2 mb-md-0">
+                                <strong class="small text-muted d-block">ETA Estimado de Llegada:</strong>
+                                <span class="badge badge-dark px-3 py-1 font-weight-bold" style="font-size: 0.95rem;" id="ticket-eta">07:45 AM (15 min antes)</span>
+                            </div>
+                            <div class="col-md-4">
+                                <strong class="small text-muted d-block">Estado de la Cita:</strong>
+                                <span class="badge badge-warning font-weight-bold px-3 py-1" style="font-size: 0.95rem;" id="ticket-estado">PENDIENTE</span>
+                            </div>
+                        </div>
+
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <p class="mb-2"><strong>Asegurado(a):</strong> <span id="ticket-paciente" class="text-dark font-weight-bold"></span></p>
+                                <p class="mb-2"><strong>DNI / Documento:</strong> <span id="ticket-dni" class="font-weight-bold"></span></p>
+                                <p class="mb-2"><strong>Centro Asistencial:</strong> <span id="ticket-centro" class="text-primary font-weight-bold"></span></p>
+                                <p class="mb-2"><strong>Especialidad:</strong> <span id="ticket-especialidad" class="badge badge-primary px-2 py-1"></span></p>
+                                <p class="mb-2"><strong>Médico Tratante:</strong> <span id="ticket-medico"></span></p>
+                                <p class="mb-2"><strong>Fecha y Hora:</strong> <span id="ticket-fecha-hora" class="badge badge-warning text-dark font-weight-bold p-2"></span></p>
+                                <p class="mb-0"><strong>Ubicación Asignada:</strong> <span id="ticket-consultorio" class="font-weight-bold text-dark"></span></p>
+                            </div>
+                            <div class="col-md-4 text-center mt-3 mt-md-0">
+                                <div class="ticket-qr text-center p-2 border rounded bg-white">
+                                    <img id="ticket-qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=ESSALUD-CHICLAYO-CITA-VALIDA" alt="Código QR de Verificación EsSalud" class="img-fluid mb-2">
+                                    <p class="small text-muted mb-0 font-weight-bold">Pase de Validación QR</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info mt-3 mb-0 small">
+                            <i class="fas fa-info-circle mr-1"></i> <strong>Instrucciones:</strong> Presentarse en el consultorio indicado con 15 minutos de anticipación portando su DNI físico y este pase digital generado.
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-outline-secondary font-weight-bold" onclick="window.print();">
+                        <i class="fas fa-print mr-1"></i> Imprimir / Guardar Ticket
+                    </button>
+                    <button type="button" class="btn btn-essalud-primary px-4 font-weight-bold" data-dismiss="modal" onclick="cambiarTabPortal('miscitas'); consultarMisCitas();">
+                        <i class="fas fa-list-alt mr-1"></i> Ver Mis Citas
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Confirmar Cancelación de Cita -->
+    <div class="modal fade" id="modalCancelarCitaConfirm" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title font-weight-bold">
+                        <i class="fas fa-exclamation-triangle mr-2"></i> Confirmar Cancelación de Cita
+                    </h5>
+                    <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body p-4 text-center">
+                    <i class="fas fa-calendar-times fa-3x text-danger mb-3"></i>
+                    <h5 class="font-weight-bold text-dark mb-2">¿Está seguro de cancelar esta cita médica?</h5>
+                    <p class="text-muted small mb-3">
+                        Al confirmar, su cita con código <strong id="cancelar-codigo-cita">CIT-XXXXXX</strong> quedará en estado <strong>Cancelada</strong> y el bloque horario se liberará automáticamente a <strong>'Disponible'</strong> para otro asegurado.
+                    </p>
+                    <input type="hidden" id="cancelar-id-cita-hidden">
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-secondary font-weight-bold" data-dismiss="modal">
+                        No, mantener cita
+                    </button>
+                    <button type="button" class="btn btn-danger font-weight-bold px-4" id="btn-ejecutar-cancelacion" onclick="ejecutarCancelacionCita()">
+                        <i class="fas fa-times-circle mr-1"></i> Sí, Cancelar Cita
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../assets/js/supabase-client.js"></script>
+    <script src="../../assets/js/main.js"></script>
+    <script>
+        function cambiarTabPortal(tab) {
+            const btnAgendar = document.getElementById('tab-btn-agendar');
+            const btnMisCitas = document.getElementById('tab-btn-miscitas');
+            const vistaAgendar = document.getElementById('vista-agendar-cita');
+            const vistaMisCitas = document.getElementById('vista-mis-citas');
+
+            if (tab === 'miscitas') {
+                btnAgendar.classList.remove('active');
+                btnMisCitas.classList.add('active');
+                vistaAgendar.classList.add('d-none');
+                vistaMisCitas.classList.remove('d-none');
+                
+                // Prellenar DNI de agendamiento si existe
+                const dniActual = document.getElementById('asegurado-dni').value.trim();
+                if (dniActual) {
+                    document.getElementById('miscitas-dni-input').value = dniActual;
+                }
+                consultarMisCitas();
+            } else {
+                btnMisCitas.classList.remove('active');
+                btnAgendar.classList.add('active');
+                vistaMisCitas.classList.add('d-none');
+                vistaAgendar.classList.remove('d-none');
+            }
+        }
+        window.cambiarTabPortal = cambiarTabPortal;
+
+        function consultarMisCitasRapido(dni) {
+            document.getElementById('miscitas-dni-input').value = dni;
+            consultarMisCitas();
+        }
+        window.consultarMisCitasRapido = consultarMisCitasRapido;
+
+        async function consultarMisCitas() {
+            const inputDni = document.getElementById('miscitas-dni-input');
+            const cont = document.getElementById('contenedor-mis-citas-lista');
+            if (!inputDni || !cont) return;
+
+            const dni = inputDni.value.trim();
+            if (dni.length < 8) {
+                cont.innerHTML = `<div class="alert alert-warning">Por favor ingrese un DNI válido de 8 dígitos.</div>`;
+                return;
+            }
+
+            cont.innerHTML = `
+                <div class="text-center py-4 text-muted">
+                    <div class="spinner-border spinner-border-sm text-primary mb-2" role="status"></div>
+                    <p class="small mb-0">Consultando citas registradas para el DNI ${dni} en Supabase...</p>
+                </div>
+            `;
+
+            try {
+                const citas = await window.SupabaseAPI.obtenerCitasPorPaciente(dni);
+
+                if (!citas || citas.length === 0) {
+                    cont.innerHTML = `
+                        <div class="alert alert-info text-center py-4">
+                            <i class="fas fa-calendar-times fa-3x text-info mb-2 d-block"></i>
+                            <h6 class="font-weight-bold text-dark">No se encontraron citas registradas para el DNI ${dni}</h6>
+                            <p class="small text-muted mb-3">Puede solicitar una nueva cita médica desde la pestaña superior.</p>
+                            <button type="button" class="btn btn-essalud-primary btn-sm font-weight-bold" onclick="cambiarTabPortal('agendar')">
+                                <i class="fas fa-calendar-plus mr-1"></i> Solicitar Cita Ahora
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let html = '';
+                citas.forEach(c => {
+                    const esCancelada = (c.estado === 'Cancelada');
+                    const esFinalizada = (c.estado === 'Finalizada' || c.estado === 'Atendida');
+                    const esEnAtencion = (c.estado === 'En atención');
+                    
+                    let badgeClass = 'badge-warning';
+                    if (esCancelada) badgeClass = 'badge-secondary';
+                    else if (esFinalizada) badgeClass = 'badge-success';
+                    else if (esEnAtencion) badgeClass = 'badge-info';
+
+                    html += `
+                        <div class="cita-row-card ${esCancelada ? 'cancelada' : ''}">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <span class="badge badge-primary px-3 py-1 font-weight-bold mr-2" style="font-size: 0.95rem;">
+                                        ${c.codigo_cita}
+                                    </span>
+                                    <span class="badge ${badgeClass} px-3 py-1 font-weight-bold">
+                                        ${c.estado.toUpperCase()}
+                                    </span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-primary font-weight-bold"><i class="far fa-calendar-alt mr-1"></i> ${c.fecha}</span>
+                                    <span class="badge badge-info ml-2"><i class="far fa-clock mr-1"></i> ${c.hora}</span>
+                                </div>
+                            </div>
+                            <div class="row align-items-center">
+                                <div class="col-md-5 mb-2 mb-md-0">
+                                    <strong class="text-dark d-block h6 mb-1">${c.especialidad}</strong>
+                                    <small class="text-muted"><i class="fas fa-user-md text-info mr-1"></i> ${c.medico}</small>
+                                </div>
+                                <div class="col-md-4 mb-2 mb-md-0">
+                                    <small class="text-muted d-block"><i class="fas fa-hospital mr-1 text-danger"></i> ${c.centro}</small>
+                                    <small class="text-dark font-weight-600">${c.consultorio}</small>
+                                </div>
+                                <div class="col-md-3 text-md-right">
+                                    ${c.puede_cancelar ? `
+                                        <button type="button" class="btn btn-outline-danger btn-sm font-weight-bold shadow-sm" onclick="abrirModalCancelar('${c.id}', '${c.codigo_cita}')">
+                                            <i class="fas fa-times-circle mr-1"></i> Cancelar Cita
+                                        </button>
+                                    ` : `
+                                        <span class="small text-muted font-italic">${esCancelada ? 'Cupo liberado' : 'Atención cerrada'}</span>
+                                    `}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                cont.innerHTML = html;
+
+            } catch (err) {
+                console.error("Error al consultar citas del asegurado:", err);
+                cont.innerHTML = `<div class="alert alert-danger">Error al consultar las citas médicas. Intente nuevamente.</div>`;
+            }
+        }
+        window.consultarMisCitas = consultarMisCitas;
+
+        function abrirModalCancelar(idCita, codigoCita) {
+            document.getElementById('cancelar-codigo-cita').textContent = codigoCita;
+            document.getElementById('cancelar-id-cita-hidden').value = idCita;
+            $('#modalCancelarCitaConfirm').modal('show');
+        }
+        window.abrirModalCancelar = abrirModalCancelar;
+
+        async function ejecutarCancelacionCita() {
+            const idCita = document.getElementById('cancelar-id-cita-hidden').value;
+            const btn = document.getElementById('btn-ejecutar-cancelacion');
+            if (!idCita) return;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Cancelando y liberando cupo...';
+
+            try {
+                const res = await window.SupabaseAPI.cancelarCitaWeb(idCita);
+                $('#modalCancelarCitaConfirm').modal('hide');
+
+                const alertBox = document.getElementById('alert-box-miscitas');
+                if (alertBox) {
+                    alertBox.className = 'alert alert-success alert-dismissible fade show mb-3';
+                    alertBox.innerHTML = `
+                        <i class="fas fa-check-circle mr-2"></i> ${res.mensaje || 'Cita cancelada con éxito y cupo liberado a Disponible.'}
+                        <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    `;
+                    alertBox.classList.remove('d-none');
+                }
+
+                // Notificación Toast institucional
+                mostrarToastEsSalud("✅ Cita médica cancelada con éxito y cupo liberado a Disponible.", "info");
+
+                // Recargar lista
+                consultarMisCitas();
+            } catch (e) {
+                console.error(e);
+                mostrarToastEsSalud("Ocurrió un error al cancelar la cita.", "danger");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-times-circle mr-1"></i> Sí, Cancelar Cita';
+            }
+        }
+        window.ejecutarCancelacionCita = ejecutarCancelacionCita;
+
+        // Auto-ejecución al cargar si viene de enlace directo #mis-citas
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.location.hash === '#mis-citas') {
+                cambiarTabPortal('miscitas');
+            }
+            // Revisar si hay un DNI prellenado desde inicio
+            const prefill = sessionStorage.getItem('prefill_dni');
+            if (prefill) {
+                usarDniRapido(prefill, '1995-04-12');
+                sessionStorage.removeItem('prefill_dni');
+            }
+            const prefillSede = sessionStorage.getItem('prefill_sede');
+            if (prefillSede) {
+                const selSede = document.getElementById('select-centro-asistencial');
+                if (selSede) selSede.value = prefillSede;
+                sessionStorage.removeItem('prefill_sede');
+            }
+
+            // Acceso oculto al sistema interno: Ctrl+Shift+L
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.shiftKey && e.key === 'L') {
+                    e.preventDefault();
+                    window.location.href = '../admin/login.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

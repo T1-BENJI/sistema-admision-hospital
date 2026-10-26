@@ -1,0 +1,598 @@
+/* ==========================================================================
+   SISTEMA DE ADMISIÓN Y CITAS - ESSALUD CHICLAYO
+   Red Prestacional Lambayeque
+   Estilos Personalizados para el Panel Administrativo y Login (AdminLTE 3)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Sans+Pro:wght@300;400;600;700&display=swap');
+
+:root {
+    --essalud-primary: #005BAA;
+    --essalud-dark: #003366;
+    --essalud-accent: #008CD2;
+    --essalud-light: #e6f0fa;
+    --essalud-bg: #f8fafc;
+    --card-radius: 10px;
+    --card-shadow: 0 4px 18px rgba(0, 51, 102, 0.06);
+    --card-shadow-hover: 0 10px 25px rgba(0, 51, 102, 0.12);
+    --transition: all 0.25s ease-in-out;
+}
+
+body {
+    font-family: 'Inter', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--essalud-bg);
+    color: #1e293b;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header & Navbar */
+.main-header {
+    border-bottom: 2px solid #e2e8f0;
+    background-color: #ffffff !important;
+    padding: 0.5rem 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.brand-link {
+    background-color: var(--essalud-dark) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    border-bottom: 2px solid var(--essalud-primary) !important;
+    padding: 0.95rem 1rem !important;
+}
+
+.brand-link .brand-logo-badge {
+    background: var(--essalud-accent);
+    color: #ffffff;
+    font-weight: 900;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+
+/* Sidebar Styling EsSalud */
+.sidebar-dark-primary {
+    background-color: var(--essalud-dark) !important;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+    background: linear-gradient(135deg, var(--essalud-primary) 0%, var(--essalud-accent) 100%) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(0, 91, 170, 0.35);
+}
+
+.nav-sidebar .nav-link {
+    color: #cbd5e1 !important;
+    font-weight: 500;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    padding: 0.65rem 0.9rem;
+    transition: var(--transition);
+}
+
+.nav-sidebar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+    transform: translateX(3px);
+}
+
+.nav-sidebar .nav-icon {
+    font-size: 1.1rem;
+    margin-right: 0.6rem;
+}
+
+/* Small Boxes / Stat KPI Cards */
+.small-box {
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: var(--transition);
+    border: none;
+    position: relative;
+}
+
+.small-box:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.small-box .inner {
+    padding: 1.5rem 1.6rem;
+}
+
+.small-box h3 {
+    font-size: 2.3rem;
+    font-weight: 800;
+    margin-bottom: 0.35rem;
+    letter-spacing: -0.5px;
+}
+
+.small-box p {
+    font-size: 0.95rem;
+    font-weight: 600;
+    opacity: 0.95;
+    margin-bottom: 0.2rem;
+}
+
+.small-box-footer {
+    background-color: rgba(0, 0, 0, 0.12) !important;
+    padding: 0.55rem 0;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: background-color 0.2s;
+}
+
+.small-box-footer:hover {
+    background-color: rgba(0, 0, 0, 0.22) !important;
+}
+
+/* Custom EsSalud Boxes */
+.bg-essalud-primary { background: linear-gradient(135deg, #005BAA 0%, #0077cc 100%) !important; color: #fff !important; }
+.bg-essalud-dark { background: linear-gradient(135deg, #003366 0%, #004d99 100%) !important; color: #fff !important; }
+.bg-essalud-accent { background: linear-gradient(135deg, #008CD2 0%, #00b4d8 100%) !important; color: #fff !important; }
+.bg-essalud-success { background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important; color: #fff !important; }
+.bg-essalud-warning { background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%) !important; color: #fff !important; }
+.bg-essalud-danger { background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%) !important; color: #fff !important; }
+
+/* Semáforo Visual de Saturación de Salas de Espera */
+.semaforo-card {
+    border-radius: var(--card-radius);
+    padding: 1.5rem;
+    background: #ffffff;
+    box-shadow: var(--card-shadow);
+    border: 1px solid #e2e8f0;
+    transition: var(--transition);
+}
+
+.semaforo-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+.semaforo-dot.verde {
+    background-color: #10b981;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+    animation: pulse-green 2s infinite;
+}
+
+.semaforo-dot.amarillo {
+    background-color: #f59e0b;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+    animation: pulse-yellow 1.8s infinite;
+}
+
+.semaforo-dot.rojo {
+    background-color: #ef4444;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.3);
+    animation: pulse-red 1.2s infinite;
+}
+
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+    70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@keyframes pulse-yellow {
+    0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6); }
+    70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+@keyframes pulse-red {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.progress-semaforo {
+    height: 10px;
+    border-radius: 20px;
+    background-color: #e2e8f0;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+/* Data Tables & Cards */
+.card-hospital {
+    border: 1px solid #e2e8f0;
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    margin-bottom: 1.5rem;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.card-hospital .card-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #edf2f7;
+    padding: 1.1rem 1.4rem;
+    font-weight: 700;
+    color: var(--essalud-dark);
+}
+
+.table-custom {
+    margin-bottom: 0;
+}
+
+.table-custom th {
+    background-color: #f8fafc;
+    color: #334155;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+    border-top: none !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+    padding: 0.9rem 1rem;
+}
+
+.table-custom td {
+    padding: 0.85rem 1rem;
+    vertical-align: middle;
+    border-top: 1px solid #f1f5f9;
+}
+
+.table-custom tbody tr {
+    transition: background-color 0.15s ease-in-out;
+}
+
+.table-custom tbody tr:hover {
+    background-color: #f1f5f9 !important;
+}
+
+.table-success-flash {
+    animation: flashRow 2.5s ease-out;
+}
+
+@keyframes flashRow {
+    0% { background-color: #d1fae5; }
+    50% { background-color: #ecfdf5; }
+    100% { background-color: transparent; }
+}
+
+/* Status Badges */
+.badge-status {
+    padding: 0.4em 0.8em;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.76rem;
+    letter-spacing: 0.3px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.badge-disponible { background-color: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+.badge-reservado { background-color: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.badge-pendiente { background-color: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+.badge-confirmada { background-color: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+.badge-atendida, .badge-finalizada { background-color: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
+.badge-en-atencion { background-color: #ffedd5; color: #c2410c; border: 1px solid #fed7aa; }
+.badge-cancelada { background-color: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+
+/* Botones Estilizados */
+.btn-essalud-primary {
+    background-color: var(--essalud-primary);
+    border-color: var(--essalud-primary);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.55rem 1.25rem;
+    box-shadow: 0 4px 12px rgba(0, 91, 170, 0.25);
+    transition: var(--transition);
+}
+
+.btn-essalud-primary:hover {
+    background-color: var(--essalud-dark);
+    border-color: var(--essalud-dark);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 51, 102, 0.35);
+}
+
+/* Live Pulse Animation */
+.pulse-live {
+    animation: pulse-badge 1.5s infinite;
+}
+
+@keyframes pulse-badge {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.85; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Modals */
+.modal-content {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 1rem 1.5rem;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    border-top: 1px solid #e2e8f0;
+    padding: 1rem 1.5rem;
+}
+
+/* Forms */
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.92rem;
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    border-color: var(--essalud-primary);
+    box-shadow: 0 0 0 3px rgba(0, 91, 170, 0.18);
+}
+
+/* ==========================================================================
+   ESTILOS ADICIONALES: RBAC, BADGES SEMÁNTICOS, IMPRESIÓN, UX
+   EsSalud - Sistema de Admisión y Citas Chiclayo — Entrega Final 2026
+   ========================================================================== */
+
+/* ========================= BADGES SEMÁNTICOS DE ESTADO ========================= */
+.badge-estado-pendiente {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+}
+.badge-estado-en-atencion {
+    background-color: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+}
+.badge-estado-atendida,
+.badge-estado-finalizada,
+.badge-estado-disponible {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+}
+.badge-estado-cancelada,
+.badge-estado-ocupado {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+}
+.badge-estado-confirmada {
+    background-color: #e0f2fe;
+    color: #075985;
+    border: 1px solid #7dd3fc;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+}
+
+/* ========================= TARJETAS MEJORADAS ========================= */
+.card-hospital {
+    border-radius: 12px !important;
+    box-shadow: 0 4px 20px rgba(0, 51, 102, 0.07) !important;
+    border: 1px solid #e2e8f0 !important;
+    transition: box-shadow 0.25s ease;
+}
+.card-hospital:hover {
+    box-shadow: 0 8px 28px rgba(0, 51, 102, 0.12) !important;
+}
+.card-hospital .card-header {
+    background: #ffffff !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+    border-radius: 12px 12px 0 0 !important;
+    padding: 14px 18px !important;
+}
+
+/* ========================= BARRA HERRAMIENTAS EXPORTAR/IMPRIMIR ========================= */
+.toolbar-export {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.btn-excel {
+    background: #1d6f42 !important;
+    color: #fff !important;
+    border: none !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    padding: 5px 12px !important;
+    font-size: 0.8rem !important;
+}
+.btn-excel:hover { background: #155e38 !important; }
+.btn-imprimir {
+    background: #003366 !important;
+    color: #fff !important;
+    border: none !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    padding: 5px 12px !important;
+    font-size: 0.8rem !important;
+}
+.btn-imprimir:hover { background: #002244 !important; }
+
+/* ========================= NAVBAR USUARIO (RBAC) ========================= */
+#navbar-usuario-info {
+    border-right: 1px solid #e2e8f0;
+    padding-right: 12px;
+    margin-right: 8px;
+}
+
+/* ========================= SPINNER DE CARGA ========================= */
+.spinner-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+/* ========================= MEDIA PRINT — REPORTE OFICIAL ========================= */
+@media print {
+    /* Ocultar elementos de interfaz */
+    .main-sidebar,
+    .main-header,
+    .content-header,
+    .card-header .btn,
+    .card-header .btn-group,
+    .no-print,
+    .breadcrumb,
+    footer.main-footer,
+    #btn-actualizar-dashboard,
+    .toolbar-export,
+    .modal-backdrop,
+    .input-group-append,
+    .filtros-print,
+    [id^="btn-"],
+    .navbar-nav,
+    .form-group.filtros,
+    .sidebar {
+        display: none !important;
+    }
+
+    /* Resetear layout AdminLTE para impresión */
+    .wrapper, .content-wrapper {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    body {
+        font-family: Arial, sans-serif !important;
+        font-size: 10pt !important;
+        color: #000 !important;
+        background: #fff !important;
+    }
+
+    /* Membrete institucional en cada página */
+    .content-wrapper::before {
+        content: "EsSalud — Red Asistencial Lambayeque | Chiclayo\A Sistema de Admisión y Citas Médicas 2026";
+        white-space: pre;
+        display: block;
+        font-size: 13pt;
+        font-weight: bold;
+        color: #003366;
+        border-bottom: 3px solid #003366;
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+    }
+
+    /* Tablas con bordes nítidos */
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+    thead th {
+        background-color: #003366 !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        padding: 7px 10px !important;
+        border: 1px solid #002244 !important;
+        font-size: 9pt !important;
+    }
+    tbody td {
+        padding: 6px 10px !important;
+        border: 1px solid #cbd5e1 !important;
+        font-size: 9pt !important;
+    }
+    tbody tr:nth-child(even) {
+        background-color: #f1f5f9 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Ocultar columna "Acciones" en impresión */
+    th:last-child,
+    td:last-child {
+        display: none !important;
+    }
+
+    /* Evitar cortes dentro de filas */
+    tr { page-break-inside: avoid; }
+
+    /* Pie de página de impresión */
+    .content-wrapper::after {
+        content: "© 2026 EsSalud - Red Prestacional Lambayeque — Documento generado automáticamente";
+        display: block;
+        font-size: 8pt;
+        color: #64748b;
+        text-align: center;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 8px;
+        margin-top: 20px;
+    }
+}
+
+/* ========================= SWAL2 PERSONALIZACIÓN ========================= */
+.swal2-confirm {
+    background: linear-gradient(135deg, #005BAA, #008CD2) !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+.swal2-cancel {
+    background: #6c757d !important;
+}
+.swal2-popup {
+    border-radius: 16px !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+/* ========================= ANIMACIONES SUAVES ========================= */
+.fade-in {
+    animation: fadeIn 0.35s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================= BARRA DE OCUPACIÓN (AGENDAS) ========================= */
+.barra-cupo-container {
+    background: #e2e8f0;
+    border-radius: 20px;
+    height: 10px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+.barra-cupo-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+.barra-cupo-fill.verde  { background: linear-gradient(90deg, #10b981, #34d399); }
+.barra-cupo-fill.amarillo { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.barra-cupo-fill.rojo   { background: linear-gradient(90deg, #ef4444, #f87171); }
