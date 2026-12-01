@@ -21,6 +21,7 @@
             align-items: center;
             justify-content: center;
             font-family: 'Inter', sans-serif;
+            padding: 20px 0;
         }
         .login-card {
             background: #ffffff;
@@ -61,9 +62,28 @@
             transition: all 0.2s;
         }
         .btn-login-primary:hover { opacity: 0.92; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,91,170,0.3); }
+        .btn-login-primary:disabled, .btn-login-primary.disabled {
+            opacity: 0.75;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
         .form-control { border-radius: 8px; border: 1.5px solid #e2e8f0; padding: 10px 14px; }
         .form-control:focus { border-color: #005BAA; box-shadow: 0 0 0 3px rgba(0,91,170,0.12); }
         .input-group-text { border-radius: 8px 0 0 8px; background: #f8fafc; border: 1.5px solid #e2e8f0; }
+        .password-toggle-inside {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            cursor: pointer;
+            color: #64748b;
+            font-size: 1.05rem;
+            padding: 4px 8px;
+            transition: color 0.2s;
+        }
+        .password-toggle-inside:hover { color: #005BAA; }
         .captcha-display {
             background: linear-gradient(135deg, #003366, #1e4080);
             color: #fff;
@@ -97,6 +117,16 @@
         .rol-btn.selected { border-color: #005BAA; background: #f0f7ff; box-shadow: 0 0 0 3px rgba(0,91,170,0.15); }
         .rol-btn i { font-size: 1.4rem; display: block; margin-bottom: 4px; }
         .rol-btn small { font-size: 0.72rem; font-weight: 600; }
+        .link-recuperar {
+            color: #005BAA;
+            font-weight: 600;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .link-recuperar:hover {
+            color: #003366;
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body class="login-page-essalud">
@@ -151,20 +181,18 @@
                     </div>
                 </div>
 
-                <!-- Contraseña -->
+                <!-- Contraseña con botón Mostrar / Ocultar integrado dentro del input -->
                 <div class="form-group mb-3">
                     <label class="small font-weight-bold text-dark">Contraseña</label>
-                    <div class="input-group">
+                    <div class="input-group" style="position: relative;">
                         <div class="input-group-prepend">
                             <span class="input-group-text"><i class="fas fa-lock text-primary"></i></span>
                         </div>
                         <input type="password" id="login-password" class="form-control"
-                               placeholder="••••••••" value="admin123" required>
-                        <div class="input-group-append">
-                            <button type="button" class="btn btn-outline-secondary" onclick="togglePassword()" title="Mostrar/ocultar">
-                                <i class="fas fa-eye" id="eye-icon"></i>
-                            </button>
-                        </div>
+                               placeholder="••••••••" value="admin123" required style="padding-right: 44px; border-radius: 0 8px 8px 0;">
+                        <span class="password-toggle-inside" onclick="togglePassword()" title="Mostrar u ocultar contraseña">
+                            <i class="fas fa-eye" id="eye-icon"></i>
+                        </span>
                     </div>
                 </div>
 
@@ -187,6 +215,13 @@
                     <i class="fas fa-sign-in-alt mr-2"></i> Iniciar Sesión en el Sistema
                 </button>
             </form>
+
+            <!-- Enlace de Recuperación / Desbloqueo de Cuenta -->
+            <div class="text-center mt-3">
+                <a href="#" class="link-recuperar small" onclick="abrirModalRecuperacion(); return false;">
+                    <i class="fas fa-unlock-alt mr-1"></i> ¿Olvidaste tu contraseña o bloqueaste tu cuenta?
+                </a>
+            </div>
 
             <!-- Demo credentials -->
             <div class="demo-box mt-4">
@@ -212,6 +247,78 @@
         </div>
     </div>
 
+    <!-- Modal de Recuperación y Desbloqueo de Cuenta -->
+    <div class="modal fade" id="modalRecuperarCuenta" tabindex="-1" role="dialog" aria-labelledby="modalRecuperarCuentaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content" style="border-radius: 16px; overflow: hidden; border: none; box-shadow: 0 20px 50px rgba(0,0,0,0.3);">
+                <div class="modal-header text-white" style="background: linear-gradient(135deg, #003366, #005BAA); padding: 18px 24px;">
+                    <h5 class="modal-title font-weight-bold" id="modalRecuperarCuentaLabel">
+                        <i class="fas fa-key mr-2"></i> Restablecer Contraseña / Desbloquear Cuenta
+                    </h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Cerrar" style="opacity: 0.9;">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="form-recuperar-cuenta" onsubmit="procesarRecuperacion(event)">
+                    <div class="modal-body p-4">
+                        <div class="alert alert-info py-2 px-3 small mb-3" style="border-radius: 8px;">
+                            <i class="fas fa-info-circle mr-1"></i> Ingrese su correo institucional (<strong>@essalud.gob.pe</strong>). Si existe en el sistema, se actualizará su contraseña en la base de datos Supabase y se anularán los bloqueos temporales por intentos fallidos.
+                        </div>
+
+                        <!-- Correo Institucional -->
+                        <div class="form-group mb-3">
+                            <label class="small font-weight-bold text-dark">Correo Institucional EsSalud</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-envelope text-primary"></i></span>
+                                </div>
+                                <input type="email" id="recuperar-correo" class="form-control"
+                                       placeholder="usuario@essalud.gob.pe"
+                                       required>
+                            </div>
+                            <small class="form-text text-muted">Debe terminar estrictamente en <strong>@essalud.gob.pe</strong></small>
+                        </div>
+
+                        <!-- Nueva Contraseña con toggle -->
+                        <div class="form-group mb-3">
+                            <label class="small font-weight-bold text-dark">Nueva Contraseña</label>
+                            <div class="input-group" style="position: relative;">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-lock text-primary"></i></span>
+                                </div>
+                                <input type="password" id="recuperar-password" class="form-control"
+                                       placeholder="Mínimo 6 caracteres" minlength="6" required style="padding-right: 44px; border-radius: 0 8px 8px 0;">
+                                <span class="password-toggle-inside" onclick="toggleRecuperarPassword()" title="Mostrar u ocultar contraseña">
+                                    <i class="fas fa-eye" id="eye-icon-recuperar"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Confirmar Nueva Contraseña -->
+                        <div class="form-group mb-2">
+                            <label class="small font-weight-bold text-dark">Confirmar Nueva Contraseña</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-check-circle text-primary"></i></span>
+                                </div>
+                                <input type="password" id="recuperar-confirm-password" class="form-control"
+                                       placeholder="Repita la nueva contraseña" minlength="6" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light px-4 py-3 justify-content-between">
+                        <button type="button" class="btn btn-secondary font-weight-bold px-3" data-dismiss="modal">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-primary font-weight-bold px-4" id="btn-procesar-recuperacion" style="background: linear-gradient(135deg, #005BAA, #008CD2); border: none;">
+                            <i class="fas fa-unlock-alt mr-1"></i> Desbloquear y Guardar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <!-- Scripts -->
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
@@ -221,6 +328,7 @@
     <script src="../../assets/js/auth.js"></script>
     <script>
         let captchaActual = '';
+        let intervalBloqueo = null;
 
         // Generar captcha alfanumérico
         function generarCaptcha() {
@@ -230,9 +338,22 @@
             document.getElementById('input-captcha').value = '';
         }
 
+        // Alternar visualización de contraseña con el ícono de ojo
         function togglePassword() {
             const input = document.getElementById('login-password');
             const icon = document.getElementById('eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+
+        function toggleRecuperarPassword() {
+            const input = document.getElementById('recuperar-password');
+            const icon = document.getElementById('eye-icon-recuperar');
             if (input.type === 'password') {
                 input.type = 'text';
                 icon.className = 'fas fa-eye-slash';
@@ -246,20 +367,94 @@
             document.querySelectorAll('.rol-btn').forEach(b => b.classList.remove('selected'));
             el.classList.add('selected');
             document.getElementById('login-rol').value = rol;
-            // Actualizar correo demo según rol
+            // Actualizar credenciales demo según rol
             const correos = { ADMIN: 'admin@essalud.gob.pe', ADMISION: 'admision@essalud.gob.pe', MEDICO: 'medico@essalud.gob.pe' };
             const passwords = { ADMIN: 'admin123', ADMISION: 'admision123', MEDICO: 'medico123' };
-            document.getElementById('login-correo').value = correos[rol] || '';
+            const correoSel = correos[rol] || '';
+            document.getElementById('login-correo').value = correoSel;
             document.getElementById('login-password').value = passwords[rol] || '';
+            verificarBloqueoActual(correoSel);
         }
 
         function llenarCredenciales(correo, pass, rol) {
             document.getElementById('login-correo').value = correo;
             document.getElementById('login-password').value = pass;
             const btn = document.querySelector(`.rol-btn[data-rol="${rol}"]`);
-            if (btn) seleccionarRol(rol, btn);
+            if (btn) {
+                document.querySelectorAll('.rol-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+            }
             document.getElementById('login-rol').value = rol;
+            verificarBloqueoActual(correo);
         }
+
+        // ====================== CONTROL DE TEMPORIZADOR Y BLOQUEO ======================
+
+        function iniciarCuentaRegresiva(segundosTotales) {
+            if (intervalBloqueo) clearInterval(intervalBloqueo);
+            const btn = document.getElementById('btn-login');
+            // Garantizar que el temporizador nunca exceda los 60 segundos reglamentarios
+            let segundos = Math.min(60, Math.max(1, parseInt(segundosTotales, 10) || 60));
+
+            btn.disabled = true;
+            btn.classList.add('disabled');
+            btn.style.background = '#dc3545';
+            btn.innerHTML = `<i class="fas fa-lock mr-2"></i> Bloqueado temporalmente (${segundos}s)...`;
+
+            const alertBox = document.getElementById('alert-login');
+            if (alertBox) {
+                alertBox.className = 'alert alert-danger py-2 px-3 small font-weight-bold text-center mb-3';
+                alertBox.innerHTML = `<i class="fas fa-shield-alt mr-1"></i> Cuenta bloqueada temporalmente por seguridad. Reintentando en <strong>${segundos}</strong> segundos...`;
+            }
+
+            intervalBloqueo = setInterval(() => {
+                segundos--;
+                if (segundos <= 0) {
+                    cancelarBloqueoUI();
+                } else {
+                    btn.innerHTML = `<i class="fas fa-lock mr-2"></i> Bloqueado temporalmente (${segundos}s)...`;
+                    if (alertBox) {
+                        alertBox.innerHTML = `<i class="fas fa-shield-alt mr-1"></i> Cuenta bloqueada temporalmente por seguridad. Reintentando en <strong>${segundos}</strong> segundos...`;
+                    }
+                }
+            }, 1000);
+        }
+
+        function cancelarBloqueoUI() {
+            if (intervalBloqueo) {
+                clearInterval(intervalBloqueo);
+                intervalBloqueo = null;
+            }
+            const btn = document.getElementById('btn-login');
+            if (btn) {
+                btn.disabled = false;
+                btn.classList.remove('disabled');
+                btn.style.background = '';
+                btn.innerHTML = '<i class="fas fa-sign-in-alt mr-2"></i> Iniciar Sesión en el Sistema';
+            }
+            const alertBox = document.getElementById('alert-login');
+            if (alertBox) {
+                alertBox.className = 'd-none mb-3';
+                alertBox.innerHTML = '';
+            }
+        }
+
+        async function verificarBloqueoActual(correo) {
+            const correoLimpio = (correo || document.getElementById('login-correo').value || '').trim();
+            if (!correoLimpio) return;
+            try {
+                const estado = await Auth.consultarEstadoBloqueo(correoLimpio);
+                if (estado.estaBloqueado && estado.segundosRestantes > 0) {
+                    iniciarCuentaRegresiva(estado.segundosRestantes);
+                } else {
+                    cancelarBloqueoUI();
+                }
+            } catch (e) {
+                console.warn('Verificación de bloqueo inicial:', e);
+            }
+        }
+
+        // ====================== PROCESAMIENTO DE LOGIN ======================
 
         async function procesarLogin(event) {
             event.preventDefault();
@@ -268,14 +463,19 @@
             const rol = document.getElementById('login-rol').value;
             const captchaIngresado = (document.getElementById('input-captcha').value || '').toUpperCase().trim();
 
-            // Validar captcha
+            // 1. Validar Captcha
             if (captchaIngresado !== captchaActual) {
-                Swal.fire({ icon: 'warning', title: 'Código incorrecto', text: 'El código de verificación no coincide. Por favor recargue e intente nuevamente.', confirmButtonColor: '#005BAA' });
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Código incorrecto',
+                    text: 'El código de verificación no coincide. Por favor recargue e intente nuevamente.',
+                    confirmButtonColor: '#005BAA'
+                });
                 generarCaptcha();
                 return;
             }
 
-            // Mostrar spinner
+            // 2. Indicador de carga
             const btn = document.getElementById('btn-login');
             btn.disabled = true;
             btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Verificando credenciales...';
@@ -284,6 +484,7 @@
                 const resultado = await Auth.autenticarUsuario(correo, password, rol);
 
                 if (resultado.exito) {
+                    cancelarBloqueoUI();
                     Auth.guardarSesion(resultado.usuario);
                     Swal.fire({
                         icon: 'success',
@@ -299,28 +500,151 @@
                             default: window.location.href = 'dashboard.html';
                         }
                     });
+                } else if (resultado.bloqueado) {
+                    // Al 3er intento fallido o si la cuenta ya está bloqueada:
+                    iniciarCuentaRegresiva(resultado.segundosRestantes || 60);
+                    generarCaptcha();
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Cuenta bloqueada temporalmente por seguridad',
+                        html: `Ha alcanzado el límite de <strong>3 intentos fallidos</strong>.<br>Por motivos de seguridad, la cuenta ha sido bloqueada durante <strong>60 segundos</strong>.<br><small class="text-muted">Espere que culmine el contador regresivo o use el enlace de recuperación inferior.</small>`,
+                        confirmButtonColor: '#dc3545',
+                        confirmButtonText: 'Entendido'
+                    });
                 } else {
-                    Swal.fire({ icon: 'error', title: 'Acceso denegado', text: resultado.mensaje || 'Credenciales incorrectas.', confirmButtonColor: '#005BAA' });
+                    // En los intentos 1 y 2 fallidos:
+                    const intentoActual = resultado.intentos || 1;
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Acceso denegado',
+                        text: `Credenciales incorrectas (Intento ${intentoActual} de 3)`,
+                        confirmButtonColor: '#005BAA',
+                        confirmButtonText: 'Aceptar'
+                    });
                     generarCaptcha();
                     btn.disabled = false;
                     btn.innerHTML = '<i class="fas fa-sign-in-alt mr-2"></i> Iniciar Sesión en el Sistema';
                 }
             } catch (err) {
-                Swal.fire({ icon: 'error', title: 'Error del sistema', text: 'Error al conectar con el servidor. Intente nuevamente.', confirmButtonColor: '#005BAA' });
+                console.error(err);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error del sistema',
+                    text: 'Error al conectar con el servidor. Intente nuevamente.',
+                    confirmButtonColor: '#005BAA'
+                });
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fas fa-sign-in-alt mr-2"></i> Iniciar Sesión en el Sistema';
                 generarCaptcha();
             }
         }
 
+        // ====================== RECUPERACIÓN / DESBLOQUEO ======================
+
+        function abrirModalRecuperacion() {
+            const correoActual = document.getElementById('login-correo').value.trim();
+            const inputRecuperar = document.getElementById('recuperar-correo');
+            if (inputRecuperar) {
+                inputRecuperar.value = correoActual || '';
+            }
+            document.getElementById('recuperar-password').value = '';
+            document.getElementById('recuperar-confirm-password').value = '';
+            $('#modalRecuperarCuenta').modal('show');
+        }
+
+        async function procesarRecuperacion(event) {
+            event.preventDefault();
+            const correo = (document.getElementById('recuperar-correo').value || '').trim();
+            const password = (document.getElementById('recuperar-password').value || '').trim();
+            const confirmPassword = (document.getElementById('recuperar-confirm-password').value || '').trim();
+            const btn = document.getElementById('btn-procesar-recuperacion');
+
+            if (!correo.toLowerCase().endsWith('@essalud.gob.pe')) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Dominio institucional requerido',
+                    text: 'El correo debe terminar estrictamente en @essalud.gob.pe.',
+                    confirmButtonColor: '#005BAA'
+                });
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Contraseñas no coinciden',
+                    text: 'La nueva contraseña y su confirmación deben coincidir con exactitud.',
+                    confirmButtonColor: '#005BAA'
+                });
+                return;
+            }
+
+            if (password.length < 6) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Contraseña muy corta',
+                    text: 'Por seguridad, la contraseña debe contener al menos 6 caracteres.',
+                    confirmButtonColor: '#005BAA'
+                });
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Verificando y desbloqueando...';
+
+            try {
+                const resultado = await Auth.restablecerPasswordYDesbloquear(correo, password);
+
+                if (resultado.exito) {
+                    $('#modalRecuperarCuenta').modal('hide');
+                    // Actualizar credenciales en la vista login y levantar bloqueo
+                    document.getElementById('login-correo').value = correo;
+                    document.getElementById('login-password').value = password;
+                    cancelarBloqueoUI();
+                    generarCaptcha();
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: '¡Cuenta Desbloqueada!',
+                        text: 'La contraseña ha sido actualizada exitosamente en Supabase y el contador de intentos fallidos ha sido restablecido a 0.',
+                        confirmButtonColor: '#005BAA',
+                        confirmButtonText: 'Iniciar Sesión'
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Verificación fallida',
+                        text: resultado.mensaje || 'No se pudo recuperar la cuenta.',
+                        confirmButtonColor: '#005BAA'
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error de conexión',
+                    text: 'Ocurrió un inconveniente al contactar con el servicio de autenticación.',
+                    confirmButtonColor: '#005BAA'
+                });
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-unlock-alt mr-1"></i> Desbloquear y Guardar';
+            }
+        }
+
         // Inicializar al cargar
         document.addEventListener('DOMContentLoaded', () => {
             generarCaptcha();
-            // Si ya hay sesión activa, redirigir
-            const sesion = Auth.obtenerSesion ? Auth.obtenerSesion() : null;
-            if (sesion) {
-                Auth.redirigirSegunRol(sesion.rol);
+            
+            // Listener para detectar cambios en el correo y verificar bloqueo en tiempo real
+            const correoInput = document.getElementById('login-correo');
+            if (correoInput) {
+                correoInput.addEventListener('change', () => verificarBloqueoActual());
+                correoInput.addEventListener('blur', () => verificarBloqueoActual());
             }
+
+            // Verificar si el correo predeterminado ya está bloqueado
+            verificarBloqueoActual();
         });
     </script>
 </body>

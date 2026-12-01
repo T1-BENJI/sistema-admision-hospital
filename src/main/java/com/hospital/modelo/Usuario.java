@@ -16,6 +16,10 @@ public class Usuario {
     private boolean activo;
     private LocalDateTime fechaRegistro;
     
+    // Control de seguridad y mitigación de fuerza bruta
+    private int intentosFallidos;
+    private LocalDateTime bloqueadoHasta;
+    
     // Campo auxiliar para vistas y consultas unificadas
     private String rolNombre;
 
@@ -129,6 +133,26 @@ public class Usuario {
 
     public void setRolNombre(String rolNombre) {
         this.rolNombre = rolNombre;
+    }
+
+    public int getIntentosFallidos() {
+        return intentosFallidos;
+    }
+
+    public void setIntentosFallidos(int intentosFallidos) {
+        this.intentosFallidos = intentosFallidos;
+    }
+
+    public LocalDateTime getBloqueadoHasta() {
+        return bloqueadoHasta;
+    }
+
+    public void setBloqueadoHasta(LocalDateTime bloqueadoHasta) {
+        this.bloqueadoHasta = bloqueadoHasta;
+    }
+
+    public boolean isBloqueado() {
+        return bloqueadoHasta != null && bloqueadoHasta.isAfter(LocalDateTime.now());
     }
 
     @Override
